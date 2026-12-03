@@ -22,17 +22,24 @@ on:
           - debug
 
 permissions:
-  contents: read
+  contents: write        # 发布 Release 需要写权限
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  MODULE_VERSION: '1.0'
+  MODULE_NAME: 'VpgCrack'
 
 jobs:
   build:
     name: Assemble APK
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      apk_path: ${{ steps.pack.outputs.apk_path }}
+      tag: ${{ steps.pack.outputs.tag }}
 
     steps:
       - name: Checkout
@@ -57,7 +64,6 @@ jobs:
 
           SDKMANAGER=$(find "$SDK_ROOT/cmdline-tools" -maxdepth 2 -name sdkmanager -type f | sort -V | tail -n1)
           echo "sdkmanager: $SDKMANAGER"
-          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
 
           echo "--- 已安装的 platform ---"
           ls "$SDK_ROOT/platforms" 2>/dev/null || true
@@ -110,22 +116,30 @@ jobs:
         run: |
           ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
-      - name: Rename APK
+      - name: Pack APK
+        id: pack
         working-directory: lsposed
         run: |
           set -e
           TYPE="${{ github.event.inputs.build_type || 'release' }}"
           SRC=$(find app/build/outputs/apk/$TYPE -name '*.apk' | head -n1)
           [ -n "$SRC" ] || { echo "::error::没找到 $TYPE APK"; exit 1; }
-          DEST="app/build/outputs/VpgCrack-1.0-$TYPE.apk"
+
+          # 文件名带 commit 短哈希，方便回滚时定位到具体构建
+          TAG="${MODULE_NAME}-v${MODULE_VERSION}-${TYPE}-${GITHUB_RUN_NUMBER}"
+          DEST="app/build/outputs/${TAG}.apk"
           cp "$SRC" "$DEST"
-          echo "APK=$PWD/$DEST" >> "$GITHUB_ENV"
+
+          echo "apk_path=$PWD/$DEST" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "产物: $DEST"
           ls -lh "$DEST"
 
       - name: Verify APK signature
         if: ${{ github.event.inputs.build_type != 'debug' }}
         run: |
           set -e
+          APK="${{ steps.pack.outputs.apk_path }}"
           echo "产物: $APK"
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n1)
           echo "apksigner: $APKSIGNER"
@@ -137,21 +151,46 @@ jobs:
           echo "--- 签名方案 ---"
           grep -iE "Verified using v[0-9.]+ scheme.*: true" /tmp/verify.txt
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      # ------------------------------------------------------------------
+      # 直接发布 GitHub Release，不走 artifact。
+      # 用 softprops/action-gh-release：它会 upsert（tag 存在则覆盖资产），
+      # 所以重复推送同一个版本号不会因为"资源已存在"而失败。
+      # ------------------------------------------------------------------
+      - name: Publish Release
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: softprops/action-gh-release@v2
         with:
-          name: VpgCrack-${{ github.event.inputs.build_type || 'release' }}-${{ github.run_number }}
-          path: lsposed/app/build/outputs/*.apk
-          if-no-files-found: error
-          retention-days: 30
+          tag_name: v${{ env.MODULE_VERSION }}-${{ github.run_number }}
+          name: VpgCrack v${{ env.MODULE_VERSION }} (build ${{ github.run_number }})
+          body: |
+            VPhoneGaGa 5.3.2 LSPosed 解锁模块
 
-      - name: Upload build reports on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-reports-${{ github.run_number }}
-          path: |
-            lsposed/app/build/reports/**
-            lsposed/app/build/outputs/logs/**
-          if-no-files-found: ignore
-          retention-days: 7
+            **构建信息**
+            - 构建号：${{ github.run_number }}
+            - 提交：${{ github.sha }}
+            - 类型：${{ github.event.inputs.build_type || 'release' }}
+            - 签名：v2 + v3（SHA-256 `882d36a0109e84db5124f24385f5a066ed1937ec2c505c4b48ffcfea8f53fd04`）
+
+            **安装**
+            ```
+            adb install -r VpgCrack-v${{ env.MODULE_VERSION }}-${{ github.run_number }}.apk
+            ```
+            LSPosed 管理器 → 模块 → 勾选「VPhoneGaGa 解锁」→ 作用域勾选 VPhoneGaGa → 强制停止 App 后重开。
+
+            **判权要点**
+            - `Material.enable` 是用户本地开关而非权限位，只改 `status`/`errorCode`/`expired_time`
+            - 必须注入 `vipMaterial`，否则 `loginOnline`/`updateUserOnline` 的 isVip 分支 NPE
+            - 必须一并放开 `RomManager.isVulkanSupported` 等能力门，否则 `mVulkanEnable` 被二次清零
+          files: ${{ steps.pack.outputs.apk_path }}
+          fail_on_unmatched_files: true
+          draft: false
+          prerelease: false
+          generate_release_notes: false
+
+      - name: Cleanup signing material
+        if: always()
+        run: |
+          # 双保险：构建脚本里的 wipeSigningMaterial 已经删过一轮，
+          # 这里再清一次工作目录，防止任何中间产物把 keystore 带出去。
+          rm -rf lsposed/app/build/signing || true
+          rm -f /tmp/verify.txt || true

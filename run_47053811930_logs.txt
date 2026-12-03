@@ -1,0 +1,973 @@
+
+======================================================================
+### 0_Assemble APK.txt
+======================================================================
+﻿2026-12-03T06:55:51.1598833Z Current runner version: '2.338.2'
+2026-12-03T06:55:51.1624686Z ##[group]Runner Image Provisioner
+2026-12-03T06:55:51.1625717Z Hosted Compute Agent
+2026-12-03T06:55:51.1626388Z Version: 20261111.635
+2026-12-03T06:55:51.1627042Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T06:55:51.1627906Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T06:55:51.1628633Z Worker ID: {a2819ed4-f21a-4955-9897-5ebb2dfe59f9}
+2026-12-03T06:55:51.1629423Z Region: eastus
+2026-12-03T06:55:51.1630067Z Cloud: Azure
+2026-12-03T06:55:51.1630994Z ##[endgroup]
+2026-12-03T06:55:51.1632581Z ##[group]Operating System
+2026-12-03T06:55:51.1633295Z Ubuntu
+2026-12-03T06:55:51.1633984Z 26.04.1
+2026-12-03T06:55:51.1634586Z LTS
+2026-12-03T06:55:51.1635182Z ##[endgroup]
+2026-12-03T06:55:51.1635830Z ##[group]Runner Image
+2026-12-03T06:55:51.1636470Z Image: ubuntu-26.04
+2026-12-03T06:55:51.1637944Z Version: 20261122.9.1
+2026-12-03T06:55:51.1640320Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T06:55:51.1643533Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-03T06:55:51.1645502Z ##[endgroup]
+2026-12-03T06:55:51.1647762Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T06:55:51.1651475Z Contents: read
+2026-12-03T06:55:51.1652541Z Metadata: read
+2026-12-03T06:55:51.1653572Z ##[endgroup]
+2026-12-03T06:55:51.1656929Z Secret source: Actions
+2026-12-03T06:55:51.1658607Z Cache mode: write
+2026-12-03T06:55:51.1660403Z Prepare workflow directory
+2026-12-03T06:55:51.2047827Z Prepare all required actions
+2026-12-03T06:55:51.2117711Z Getting action download info
+2026-12-03T06:55:51.6598576Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T06:55:51.7538176Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-03T06:55:51.9494381Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-03T06:55:52.0236865Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T06:55:52.2160870Z Complete job name: Assemble APK
+2026-12-03T06:55:52.3130414Z ##[group]Run actions/checkout@v4
+2026-12-03T06:55:52.3131969Z with:
+2026-12-03T06:55:52.3132528Z   repository: baipinaaa/GSXNJ_carck
+2026-12-03T06:55:52.3136861Z   token: ***
+2026-12-03T06:55:52.3137365Z   ssh-strict: true
+2026-12-03T06:55:52.3137876Z   ssh-user: git
+2026-12-03T06:55:52.3138389Z   persist-credentials: true
+2026-12-03T06:55:52.3138965Z   clean: true
+2026-12-03T06:55:52.3139485Z   sparse-checkout-cone-mode: true
+2026-12-03T06:55:52.3140086Z   fetch-depth: 1
+2026-12-03T06:55:52.3140891Z   fetch-tags: false
+2026-12-03T06:55:52.3141447Z   show-progress: true
+2026-12-03T06:55:52.3141963Z   lfs: false
+2026-12-03T06:55:52.3142434Z   submodules: false
+2026-12-03T06:55:52.3142953Z   set-safe-directory: true
+2026-12-03T06:55:52.3143526Z   allow-unsafe-pr-checkout: false
+2026-12-03T06:55:52.3144795Z ##[endgroup]
+2026-12-03T06:55:52.6001686Z Syncing repository: baipinaaa/GSXNJ_carck
+2026-12-03T06:55:52.6005525Z ##[group]Getting Git version info
+2026-12-03T06:55:52.6006880Z Working directory is '/home/runner/work/GSXNJ_carck/GSXNJ_carck'
+2026-12-03T06:55:52.6008767Z [command]/usr/bin/git version
+2026-12-03T06:55:52.6010084Z git version 2.56.1
+2026-12-03T06:55:52.6014969Z ##[endgroup]
+2026-12-03T06:55:52.6031036Z Temporarily overriding HOME='/home/runner/work/_temp/7bc4dcd9-dc6a-4e67-8765-d889ccfc00a6' before making global git config changes
+2026-12-03T06:55:52.6035697Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T06:55:52.6039771Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/GSXNJ_carck/GSXNJ_carck
+2026-12-03T06:55:52.6111340Z Deleting the contents of '/home/runner/work/GSXNJ_carck/GSXNJ_carck'
+2026-12-03T06:55:52.6116063Z ##[group]Initializing the repository
+2026-12-03T06:55:52.6121474Z [command]/usr/bin/git init /home/runner/work/GSXNJ_carck/GSXNJ_carck
+2026-12-03T06:55:52.6256937Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T06:55:52.6261206Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T06:55:52.6265223Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T06:55:52.6268357Z hint: call:
+2026-12-03T06:55:52.6270389Z hint:
+2026-12-03T06:55:52.6272789Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T06:55:52.6275451Z hint:
+2026-12-03T06:55:52.6277968Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T06:55:52.6282291Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T06:55:52.6285634Z hint:
+2026-12-03T06:55:52.6287040Z hint: 	git branch -m <name>
+2026-12-03T06:55:52.6289387Z hint:
+2026-12-03T06:55:52.6292578Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T06:55:52.6297408Z Initialized empty Git repository in /home/runner/work/GSXNJ_carck/GSXNJ_carck/.git/
+2026-12-03T06:55:52.6306203Z [command]/usr/bin/git remote add origin https://github.com/baipinaaa/GSXNJ_carck
+2026-12-03T06:55:52.6352895Z ##[endgroup]
+2026-12-03T06:55:52.6356169Z ##[group]Disabling automatic garbage collection
+2026-12-03T06:55:52.6358997Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T06:55:52.6410128Z ##[endgroup]
+2026-12-03T06:55:52.6413406Z ##[group]Setting up auth
+2026-12-03T06:55:52.6417686Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T06:55:52.6475456Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T06:55:52.7023004Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T06:55:52.7072910Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T06:55:52.7350214Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T06:55:52.7388800Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T06:55:52.7665421Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T06:55:52.7709410Z ##[endgroup]
+2026-12-03T06:55:52.7711569Z ##[group]Fetching the repository
+2026-12-03T06:55:52.7720640Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +473f90a8c38cb4699ef224fba34bb1b0d50cb4f8:refs/remotes/origin/main
+2026-12-03T06:55:53.0048908Z From https://github.com/baipinaaa/GSXNJ_carck
+2026-12-03T06:55:53.0052431Z  * [new ref]         473f90a8c38cb4699ef224fba34bb1b0d50cb4f8 -> origin/main
+2026-12-03T06:55:53.0059377Z ##[endgroup]
+2026-12-03T06:55:53.0062726Z ##[group]Determining the checkout info
+2026-12-03T06:55:53.0066284Z ##[endgroup]
+2026-12-03T06:55:53.0068545Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T06:55:53.0130101Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T06:55:53.0164484Z ##[group]Checking out the ref
+2026-12-03T06:55:53.0168460Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-03T06:55:53.0314230Z Switched to a new branch 'main'
+2026-12-03T06:55:53.0321178Z branch 'main' set up to track 'origin/main'.
+2026-12-03T06:55:53.0328794Z ##[endgroup]
+2026-12-03T06:55:53.0372860Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T06:55:53.0398420Z 473f90a8c38cb4699ef224fba34bb1b0d50cb4f8
+2026-12-03T06:55:53.0848964Z ##[group]Run actions/setup-java@v4
+2026-12-03T06:55:53.0850301Z with:
+2026-12-03T06:55:53.0851435Z   distribution: temurin
+2026-12-03T06:55:53.0852777Z   java-version: 17
+2026-12-03T06:55:53.0853852Z   java-package: jdk
+2026-12-03T06:55:53.0854938Z   check-latest: false
+2026-12-03T06:55:53.0856030Z   server-id: github
+2026-12-03T06:55:53.0857132Z   server-username: GITHUB_ACTOR
+2026-12-03T06:55:53.0858404Z   server-password: GITHUB_TOKEN
+2026-12-03T06:55:53.0859672Z   overwrite-settings: true
+2026-12-03T06:55:53.0860944Z   job-status: success
+2026-12-03T06:55:53.0870844Z   token: ***
+2026-12-03T06:55:53.0871847Z ##[endgroup]
+2026-12-03T06:55:53.2801854Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-03T06:55:53.2820860Z ##[group]Installed distributions
+2026-12-03T06:55:53.2867650Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-03T06:55:53.2869361Z Setting Java 17.0.21+2 as the default
+2026-12-03T06:55:53.2884234Z (node:2435) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T06:55:53.2887755Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T06:55:53.2891199Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-03T06:55:53.3009276Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-03T06:55:53.3011071Z 
+2026-12-03T06:55:53.3011844Z Java configuration:
+2026-12-03T06:55:53.3013626Z   Distribution: temurin
+2026-12-03T06:55:53.3015454Z   Version: 17.0.21+2
+2026-12-03T06:55:53.3017750Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.3019724Z 
+2026-12-03T06:55:53.3021731Z ##[endgroup]
+2026-12-03T06:55:53.3037454Z Creating settings.xml with server-id: github
+2026-12-03T06:55:53.3068942Z Writing to /home/runner/.m2/settings.xml
+2026-12-03T06:55:53.3304395Z ##[group]Run set -e
+2026-12-03T06:55:53.3305530Z [36;1mset -e[0m
+2026-12-03T06:55:53.3307039Z [36;1mSDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"[0m
+2026-12-03T06:55:53.3310307Z [36;1mecho "SDK 根目录: $SDK_ROOT"[0m
+2026-12-03T06:55:53.3312692Z [36;1mecho "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"[0m
+2026-12-03T06:55:53.3315354Z [36;1mecho "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"[0m
+2026-12-03T06:55:53.3317672Z [36;1m[0m
+2026-12-03T06:55:53.3320147Z [36;1mSDKMANAGER=$(find "$SDK_ROOT/cmdline-tools" -maxdepth 2 -name sdkmanager -type f | sort -V | tail -n1)[0m
+2026-12-03T06:55:53.3323249Z [36;1mecho "sdkmanager: $SDKMANAGER"[0m
+2026-12-03T06:55:53.3324679Z [36;1mecho "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"[0m
+2026-12-03T06:55:53.3326048Z [36;1m[0m
+2026-12-03T06:55:53.3326965Z [36;1mecho "--- 已安装的 platform ---"[0m
+2026-12-03T06:55:53.3328327Z [36;1mls "$SDK_ROOT/platforms" 2>/dev/null || true[0m
+2026-12-03T06:55:53.3329797Z [36;1mecho "--- 已安装的 build-tools ---"[0m
+2026-12-03T06:55:53.3331399Z [36;1mls "$SDK_ROOT/build-tools" 2>/dev/null || true[0m
+2026-12-03T06:55:53.3333267Z [36;1m[0m
+2026-12-03T06:55:53.3335118Z [36;1m# AGP 9.x 需要 compileSdk 36；缺就装，已装则跳过（sdkmanager 幂等）。[0m
+2026-12-03T06:55:53.3337907Z [36;1myes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true[0m
+2026-12-03T06:55:53.3341766Z [36;1m"$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools" 2>&1 | tail -20[0m
+2026-12-03T06:55:53.3398519Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:55:53.3400294Z env:
+2026-12-03T06:55:53.3402169Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.3404671Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.3407750Z ##[endgroup]
+2026-12-03T06:55:53.3557242Z SDK 根目录: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.3632401Z sdkmanager: 
+2026-12-03T06:55:53.3634256Z --- 已安装的 platform ---
+2026-12-03T06:55:53.3666839Z android-34
+2026-12-03T06:55:53.3668387Z android-34-ext10
+2026-12-03T06:55:53.3670004Z android-34-ext11
+2026-12-03T06:55:53.3671439Z android-34-ext12
+2026-12-03T06:55:53.3673258Z android-34-ext8
+2026-12-03T06:55:53.3674671Z android-35
+2026-12-03T06:55:53.3675588Z android-35-ext14
+2026-12-03T06:55:53.3676858Z android-35-ext15
+2026-12-03T06:55:53.3677784Z android-36
+2026-12-03T06:55:53.3678661Z android-36-ext18
+2026-12-03T06:55:53.3679597Z android-36-ext19
+2026-12-03T06:55:53.3680817Z android-36.1
+2026-12-03T06:55:53.3681741Z android-37.0
+2026-12-03T06:55:53.3682623Z android-37.1
+2026-12-03T06:55:53.3683507Z android-37.2
+2026-12-03T06:55:53.3684450Z android-37.2-beta1
+2026-12-03T06:55:53.3685416Z android-37.2-beta2
+2026-12-03T06:55:53.3686381Z android-37.2-beta3
+2026-12-03T06:55:53.3687463Z --- 已安装的 build-tools ---
+2026-12-03T06:55:53.3699584Z 34.0.0
+2026-12-03T06:55:53.3700452Z 35.0.0
+2026-12-03T06:55:53.3701489Z 35.0.1
+2026-12-03T06:55:53.3702399Z 36.0.0
+2026-12-03T06:55:53.3704110Z 36.1.0
+2026-12-03T06:55:53.3705895Z 37.0.0
+2026-12-03T06:55:53.3751001Z yes: standard output: Broken pipe
+2026-12-03T06:55:53.3782128Z /home/runner/work/_temp/b714df39-4d96-4837-a44b-4daae97241b8.sh: line 18: : command not found
+2026-12-03T06:55:53.4781634Z ##[group]Run actions/cache@v4
+2026-12-03T06:55:53.4783151Z with:
+2026-12-03T06:55:53.4784461Z   path: ~/.gradle/caches
+~/.gradle/wrapper
+
+2026-12-03T06:55:53.4787016Z   key: Linux-gradle-bb02cabd1e8325ee6b77caacd7999eb42c6c18b5fbb5b2f9c669205562a45bc1
+2026-12-03T06:55:53.4789638Z   restore-keys: Linux-gradle-
+
+2026-12-03T06:55:53.4791397Z   enableCrossOsArchive: false
+2026-12-03T06:55:53.4792932Z   fail-on-cache-miss: false
+2026-12-03T06:55:53.4794366Z   lookup-only: false
+2026-12-03T06:55:53.4795692Z   save-always: false
+2026-12-03T06:55:53.4796965Z env:
+2026-12-03T06:55:53.4798636Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.4801855Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.4804185Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.4805957Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.4807656Z   SDKMANAGER: 
+2026-12-03T06:55:53.4808971Z ##[endgroup]
+2026-12-03T06:55:53.5961570Z (node:2476) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T06:55:53.5966485Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T06:55:53.8247926Z Cache not found for input keys: Linux-gradle-bb02cabd1e8325ee6b77caacd7999eb42c6c18b5fbb5b2f9c669205562a45bc1, Linux-gradle-
+2026-12-03T06:55:53.8386290Z ##[group]Run chmod +x gradlew
+2026-12-03T06:55:53.8387469Z [36;1mchmod +x gradlew[0m
+2026-12-03T06:55:53.8425306Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:55:53.8426338Z env:
+2026-12-03T06:55:53.8427623Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8429605Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8431497Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8432782Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8434003Z   SDKMANAGER: 
+2026-12-03T06:55:53.8434876Z ##[endgroup]
+2026-12-03T06:55:53.8638283Z ##[group]Run if [ -z "$KEYSTORE_B64" ]; then
+2026-12-03T06:55:53.8639607Z [36;1mif [ -z "$KEYSTORE_B64" ]; then[0m
+2026-12-03T06:55:53.8641309Z [36;1m  echo "::error::缺少 Secret SIGNING_KEYSTORE_BASE64，无法进行 release 签名"[0m
+2026-12-03T06:55:53.8642813Z [36;1m  exit 1[0m
+2026-12-03T06:55:53.8643695Z [36;1mfi[0m
+2026-12-03T06:55:53.8644716Z [36;1mecho "签名 Secrets 已就绪（长度为 ${#KEYSTORE_B64} 字符）"[0m
+2026-12-03T06:55:53.8680684Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:55:53.8681704Z env:
+2026-12-03T06:55:53.8682916Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8684851Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8686488Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8687752Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8688937Z   SDKMANAGER: 
+2026-12-03T06:55:53.8754224Z   KEYSTORE_B64: ***
+2026-12-03T06:55:53.8755253Z ##[endgroup]
+2026-12-03T06:55:53.8831604Z 签名 Secrets 已就绪（长度为 3644 字符）
+2026-12-03T06:55:53.8922954Z ##[group]Run ./gradlew :app:assembleRelease --no-daemon --stacktrace
+2026-12-03T06:55:53.8924758Z [36;1m./gradlew :app:assembleRelease --no-daemon --stacktrace[0m
+2026-12-03T06:55:53.8961390Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:55:53.8962407Z env:
+2026-12-03T06:55:53.8963610Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8965520Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8967146Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8968386Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8969563Z   SDKMANAGER: 
+2026-12-03T06:55:53.9034053Z   SIGNING_KEYSTORE_BASE64: ***
+2026-12-03T06:55:53.9035322Z   SIGNING_STORE_PASSWORD: ***
+2026-12-03T06:55:53.9036486Z   SIGNING_KEY_ALIAS: ***
+2026-12-03T06:55:53.9037624Z   SIGNING_KEY_PASSWORD: ***
+2026-12-03T06:55:53.9038709Z ##[endgroup]
+2026-12-03T06:55:55.6822871Z Fetching distribution.
+2026-12-03T06:55:55.6823757Z Downloading https://services.gradle.org/distributions/gradle-9.5.1-bin.zip
+2026-12-03T06:55:58.4155756Z .............10%.............20%..............30%.............40%.............50%..............60%.............70%..............80%.............90%.............100%
+2026-12-03T06:55:59.9224227Z 
+2026-12-03T06:55:59.9225574Z Welcome to Gradle 9.5.1!
+2026-12-03T06:55:59.9226715Z 
+2026-12-03T06:55:59.9227549Z Here are the highlights of this release:
+2026-12-03T06:55:59.9228959Z  - Task provenance in reports and failure messages
+2026-12-03T06:55:59.9230363Z  - Type-safe accessors for precompiled Kotlin Settings plugins
+2026-12-03T06:55:59.9231807Z 
+2026-12-03T06:55:59.9233281Z For more details see https://docs.gradle.org/9.5.1/release-notes.html
+2026-12-03T06:55:59.9234573Z 
+2026-12-03T06:56:00.0222950Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-03T06:56:01.4218647Z Daemon will be stopped at the end of the build 
+2026-12-03T06:56:49.5239468Z > Task :app:preBuild UP-TO-DATE
+2026-12-03T06:56:49.5241163Z > Task :app:preReleaseBuild UP-TO-DATE
+2026-12-03T06:56:49.7226715Z > Task :app:mergeReleaseJniLibFolders
+2026-12-03T06:56:49.9218235Z > Task :app:mergeReleaseNativeLibs NO-SOURCE
+2026-12-03T06:56:49.9223349Z > Task :app:stripReleaseDebugSymbols NO-SOURCE
+2026-12-03T06:56:49.9251127Z > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+2026-12-03T06:56:49.9252206Z > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+2026-12-03T06:56:49.9253071Z > Task :app:generateReleaseResources
+2026-12-03T06:56:49.9253876Z > Task :app:checkReleaseDuplicateClasses
+2026-12-03T06:56:50.0243569Z > Task :app:packageReleaseResources
+2026-12-03T06:56:50.0271329Z > Task :app:processReleaseNavigationResources
+2026-12-03T06:56:50.4234151Z > Task :app:javaPreCompileRelease
+2026-12-03T06:56:50.4252180Z > Task :app:checkReleaseAarMetadata
+2026-12-03T06:56:50.4283912Z > Task :app:mapReleaseSourceSetPaths
+2026-12-03T06:56:50.5241243Z > Task :app:parseReleaseLocalResources
+2026-12-03T06:56:50.7228225Z > Task :app:compileReleaseNavigationResources
+2026-12-03T06:56:50.7271520Z > Task :app:mergeReleaseResources
+2026-12-03T06:56:50.7272906Z > Task :app:createReleaseCompatibleScreenManifests
+2026-12-03T06:56:50.7307015Z > Task :app:generateReleaseRFile
+2026-12-03T06:56:50.7332827Z > Task :app:extractDeepLinksRelease
+2026-12-03T06:56:50.8221842Z > Task :app:compileReleaseKotlin NO-SOURCE
+2026-12-03T06:56:57.2231807Z > Task :app:compileReleaseJavaWithJavac
+2026-12-03T06:56:57.2246316Z > Task :app:processReleaseMainManifest
+2026-12-03T06:56:57.4237399Z > Task :app:processReleaseManifest
+2026-12-03T06:56:57.4271368Z > Task :app:desugarReleaseFileDependencies
+2026-12-03T06:56:57.4297604Z > Task :app:mergeReleaseStartupProfile
+2026-12-03T06:57:07.8261561Z > Task :app:generateReleaseAssets UP-TO-DATE
+2026-12-03T06:57:07.8263316Z > Task :app:mergeReleaseArtProfile
+2026-12-03T06:57:07.8301217Z > Task :app:mergeReleaseAssets
+2026-12-03T06:57:07.8381238Z > Task :app:compressReleaseAssets
+2026-12-03T06:57:07.9217258Z > Task :app:extractReleaseVersionControlInfo
+2026-12-03T06:57:07.9240198Z > Task :app:extractProguardFiles
+2026-12-03T06:57:08.6217113Z > Task :app:generateReleaseLintVitalReportModel
+2026-12-03T06:57:08.8217161Z > Task :app:mergeExtDexRelease
+2026-12-03T06:57:12.7251040Z > Task :app:processReleaseJavaRes
+2026-12-03T06:57:12.8244177Z > Task :app:processReleaseManifestForPackage
+2026-12-03T06:57:12.8261156Z > Task :app:collectReleaseDependencies
+2026-12-03T06:57:13.0218937Z > Task :app:sdkReleaseDependencyData
+2026-12-03T06:57:13.0256805Z > Task :app:validateSigningRelease
+2026-12-03T06:57:13.0271865Z > Task :app:writeReleaseAppMetadata
+2026-12-03T06:57:13.0272819Z > Task :app:writeReleaseSigningConfigVersions
+2026-12-03T06:57:13.1217497Z > Task :app:mergeReleaseJavaResource
+2026-12-03T06:57:13.1261452Z > Task :app:processReleaseResources
+2026-12-03T06:57:13.4221876Z > Task :app:dexBuilderRelease
+2026-12-03T06:57:13.5232296Z > Task :app:mergeReleaseGlobalSynthetics
+2026-12-03T06:57:13.5281295Z > Task :app:optimizeReleaseResources
+2026-12-03T06:57:14.2217059Z > Task :app:mergeDexRelease
+2026-12-03T06:57:14.2231456Z > Task :app:compileReleaseArtProfile
+2026-12-03T06:57:19.8221523Z > Task :app:lintVitalAnalyzeRelease
+2026-12-03T06:57:19.8241582Z > Task :app:lintVitalReportRelease
+2026-12-03T06:57:19.8242305Z > Task :app:lintVitalRelease
+2026-12-03T06:57:20.3216685Z > Task :app:packageRelease
+2026-12-03T06:57:20.3221950Z > Task :app:createReleaseApkListingFileRedirect
+2026-12-03T06:57:20.3222959Z > Task :app:assembleRelease
+2026-12-03T06:57:20.3223712Z > Task :app:wipeSigningMaterial
+2026-12-03T06:57:20.3224284Z 
+2026-12-03T06:57:20.3224710Z BUILD SUCCESSFUL in 1m 25s
+2026-12-03T06:57:20.3959231Z 46 actionable tasks: 46 executed
+2026-12-03T06:57:20.3974328Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
+2026-12-03T06:57:20.6202118Z ##[group]Run set -e
+2026-12-03T06:57:20.6202448Z [36;1mset -e[0m
+2026-12-03T06:57:20.6202693Z [36;1mTYPE="release"[0m
+2026-12-03T06:57:20.6203063Z [36;1mSRC=$(find app/build/outputs/apk/$TYPE -name '*.apk' | head -n1)[0m
+2026-12-03T06:57:20.6203544Z [36;1m[ -n "$SRC" ] || { echo "::error::没找到 $TYPE APK"; exit 1; }[0m
+2026-12-03T06:57:20.6203987Z [36;1mDEST="app/build/outputs/VpgCrack-1.0-$TYPE.apk"[0m
+2026-12-03T06:57:20.6204334Z [36;1mcp "$SRC" "$DEST"[0m
+2026-12-03T06:57:20.6204620Z [36;1mecho "APK=$PWD/$DEST" >> "$GITHUB_ENV"[0m
+2026-12-03T06:57:20.6204947Z [36;1mls -lh "$DEST"[0m
+2026-12-03T06:57:20.6237293Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:57:20.6237573Z env:
+2026-12-03T06:57:20.6237920Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:20.6238464Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:20.6238901Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:57:20.6239276Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:57:20.6239591Z   SDKMANAGER: 
+2026-12-03T06:57:20.6239814Z ##[endgroup]
+2026-12-03T06:57:20.6383160Z -rw-r--r-- 1 runner runner 646K Dec  3 06:57 app/build/outputs/VpgCrack-1.0-release.apk
+2026-12-03T06:57:20.6423442Z ##[group]Run set -e
+2026-12-03T06:57:20.6423750Z [36;1mset -e[0m
+2026-12-03T06:57:20.6423985Z [36;1mecho "产物: $APK"[0m
+2026-12-03T06:57:20.6424422Z [36;1mAPKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n1)[0m
+2026-12-03T06:57:20.6424897Z [36;1mecho "apksigner: $APKSIGNER"[0m
+2026-12-03T06:57:20.6425320Z [36;1m"$APKSIGNER" verify --print-certs --verbose "$APK" | tee /tmp/verify.txt[0m
+2026-12-03T06:57:20.6425772Z [36;1mecho "--- 证书摘要 ---"[0m
+2026-12-03T06:57:20.6426168Z [36;1m# 新版 apksigner 输出是 "V3.0 Signer: certificate SHA-256 digest: ..."，[0m
+2026-12-03T06:57:20.6426641Z [36;1m# 老版是 "Signer #1 certificate SHA-256 digest: ..."，两种都匹配。[0m
+2026-12-03T06:57:20.6427328Z [36;1mgrep -iE "(Signer #[0-9]+|V[0-9.]+ Signer): certificate SHA-256 digest" /tmp/verify.txt[0m
+2026-12-03T06:57:20.6427775Z [36;1mecho "--- 签名方案 ---"[0m
+2026-12-03T06:57:20.6428135Z [36;1mgrep -iE "Verified using v[0-9.]+ scheme.*: true" /tmp/verify.txt[0m
+2026-12-03T06:57:20.6459607Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:57:20.6459879Z env:
+2026-12-03T06:57:20.6460206Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:20.6460941Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:20.6461380Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:57:20.6461696Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:57:20.6462004Z   SDKMANAGER: 
+2026-12-03T06:57:20.6462419Z   APK: /home/runner/work/GSXNJ_carck/GSXNJ_carck/lsposed/app/build/outputs/VpgCrack-1.0-release.apk
+2026-12-03T06:57:20.6462899Z ##[endgroup]
+2026-12-03T06:57:20.6514128Z 产物: /home/runner/work/GSXNJ_carck/GSXNJ_carck/lsposed/app/build/outputs/VpgCrack-1.0-release.apk
+2026-12-03T06:57:20.8087218Z apksigner: /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner
+2026-12-03T06:57:21.0530063Z Verifies
+2026-12-03T06:57:21.0548982Z Verified using v1 scheme (JAR signing): false
+2026-12-03T06:57:21.0551530Z Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-03T06:57:21.0552643Z Verified using v3 scheme (APK Signature Scheme v3): true
+2026-12-03T06:57:21.0553757Z Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+2026-12-03T06:57:21.0554813Z Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+2026-12-03T06:57:21.0555564Z Verified using v4 scheme (APK Signature Scheme v4): false
+2026-12-03T06:57:21.0556186Z Verified for SourceStamp: false
+2026-12-03T06:57:21.0556645Z Number of signers: 1
+2026-12-03T06:57:21.0557317Z V3.0 Signer: certificate DN: CN=VpgCrack, OU=Deva, O=Deva, L=Beijing, ST=Beijing, C=CN
+2026-12-03T06:57:21.0559085Z V3.0 Signer: certificate SHA-256 digest: 882d36a0109e84db5124f24385f5a066ed1937ec2c505c4b48ffcfea8f53fd04
+2026-12-03T06:57:21.0560379Z V3.0 Signer: certificate SHA-1 digest: 551a712843cf6af96e0a2405e544c2be3acb2a72
+2026-12-03T06:57:21.0563893Z V3.0 Signer: certificate MD5 digest: 0ca1d50ae8a596db5cc8dda157df7728
+2026-12-03T06:57:21.0564990Z V3.0 Signer: key algorithm: RSA
+2026-12-03T06:57:21.0565683Z V3.0 Signer: key size (bits): 2048
+2026-12-03T06:57:21.0566922Z V3.0 Signer: public key SHA-256 digest: 80424411849f2a97bae2e5a70f4a267918ea013f0829b8724ee5a1835ea29580
+2026-12-03T06:57:21.0568147Z V3.0 Signer: public key SHA-1 digest: bf81f5b24d41ec2ddb87da2af9f4f77d1bf71d86
+2026-12-03T06:57:21.0569142Z V3.0 Signer: public key MD5 digest: 77cf284de9f17dcd27db7c879e4b4cb3
+2026-12-03T06:57:21.0641532Z --- 证书摘要 ---
+2026-12-03T06:57:21.0658274Z V3.0 Signer: certificate SHA-256 digest: 882d36a0109e84db5124f24385f5a066ed1937ec2c505c4b48ffcfea8f53fd04
+2026-12-03T06:57:21.0660195Z --- 签名方案 ---
+2026-12-03T06:57:21.0674754Z Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-03T06:57:21.0675242Z Verified using v3 scheme (APK Signature Scheme v3): true
+2026-12-03T06:57:21.0744001Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T06:57:21.0744332Z with:
+2026-12-03T06:57:21.0744571Z   name: VpgCrack-release-4
+2026-12-03T06:57:21.0744851Z   path: lsposed/app/build/outputs/*.apk
+2026-12-03T06:57:21.0745149Z   if-no-files-found: error
+2026-12-03T06:57:21.0745424Z   retention-days: 30
+2026-12-03T06:57:21.0745663Z   compression-level: 6
+2026-12-03T06:57:21.0745898Z   overwrite: false
+2026-12-03T06:57:21.0746137Z   include-hidden-files: false
+2026-12-03T06:57:21.0746403Z env:
+2026-12-03T06:57:21.0746721Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:21.0747240Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:21.0747669Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:57:21.0747987Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:57:21.0748284Z   SDKMANAGER: 
+2026-12-03T06:57:21.0748906Z   APK: /home/runner/work/GSXNJ_carck/GSXNJ_carck/lsposed/app/build/outputs/VpgCrack-1.0-release.apk
+2026-12-03T06:57:21.0749393Z ##[endgroup]
+2026-12-03T06:57:21.2541409Z (node:2874) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T06:57:21.2544229Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T06:57:21.2645848Z With the provided path, there will be 1 file uploaded
+2026-12-03T06:57:21.2648287Z Artifact name is valid!
+2026-12-03T06:57:21.2649025Z Root directory input is valid!
+2026-12-03T06:57:21.6185382Z Beginning upload of artifact content to blob storage
+2026-12-03T06:57:21.6697928Z (node:2874) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T06:57:21.7181482Z Uploaded bytes 653673
+2026-12-03T06:57:21.7335153Z Finished uploading artifact content to blob storage!
+2026-12-03T06:57:21.7336285Z SHA256 digest of uploaded artifact zip is 5f02f2c84e70c1311f03f6e70609634c376948abd170aecad6774315d8001394
+2026-12-03T06:57:21.7338284Z Finalizing artifact upload
+2026-12-03T06:57:22.2135124Z Artifact VpgCrack-release-4.zip successfully finalized. Artifact ID 15694750971
+2026-12-03T06:57:22.2136607Z Artifact VpgCrack-release-4 has been successfully uploaded! Final size is 653673 bytes. Artifact ID is 15694750971
+2026-12-03T06:57:22.2145105Z Artifact download URL: https://github.com/baipinaaa/GSXNJ_carck/actions/runs/47053811930/artifacts/15694750971
+2026-12-03T06:57:22.3647847Z Post job cleanup.
+2026-12-03T06:57:22.4775405Z (node:2902) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T06:57:22.4776163Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T06:57:22.4963683Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/GSXNJ_carck/GSXNJ_carck --files-from manifest.txt --use-compress-program zstdmt
+2026-12-03T06:57:24.9869724Z (node:2902) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T06:57:25.9712093Z Sent 2310573 of 472072621 (0.5%), 2.2 MBs/sec
+2026-12-03T06:57:26.5937687Z Sent 472072621 of 472072621 (100.0%), 277.2 MBs/sec
+2026-12-03T06:57:26.8016689Z Cache saved with key: Linux-gradle-bb02cabd1e8325ee6b77caacd7999eb42c6c18b5fbb5b2f9c669205562a45bc1
+2026-12-03T06:57:26.8207229Z Post job cleanup.
+2026-12-03T06:57:26.9582512Z (node:2942) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T06:57:26.9583936Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T06:57:26.9809141Z Post job cleanup.
+2026-12-03T06:57:27.0843460Z [command]/usr/bin/git version
+2026-12-03T06:57:27.0902527Z git version 2.56.1
+2026-12-03T06:57:27.0935456Z Temporarily overriding HOME='/home/runner/work/_temp/aedd8677-6b8d-4239-b3b7-cc43efe933bf' before making global git config changes
+2026-12-03T06:57:27.0961589Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T06:57:27.0991514Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/GSXNJ_carck/GSXNJ_carck
+2026-12-03T06:57:27.1051973Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T06:57:27.1054374Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T06:57:27.1363069Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T06:57:27.1390416Z http.https://github.com/.extraheader
+2026-12-03T06:57:27.1393585Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T06:57:27.1449517Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T06:57:27.1815841Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T06:57:27.1866492Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T06:57:27.2372791Z Cleaning up orphan processes
+2026-12-03T06:57:27.2769118Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
+======================================================================
+### Assemble APK/system.txt
+======================================================================
+2026-12-03T06:55:48.2410000Z Evaluating build.if
+2026-12-03T06:55:48.2410000Z Evaluating: success()
+2026-12-03T06:55:48.2410000Z Result: true
+2026-12-03T06:55:48.2470000Z Requested labels: ubuntu-latest
+2026-12-03T06:55:48.2470000Z Job defined at: baipinaaa/GSXNJ_carck/.github/workflows/build-vpgcrack.yml@refs/heads/main
+2026-12-03T06:55:48.2470000Z Waiting for a runner to pick up this job...
+2026-12-03T06:55:48.6030000Z Job is about to start running on the hosted runner: GitHub Actions 1000002171
+2026-12-03T06:55:48.6030000Z Job is waiting for a hosted runner to come online.
+======================================================================
+### Assemble APK/1_Set up job.txt
+======================================================================
+﻿2026-12-03T06:55:51.1597969Z Current runner version: '2.338.2'
+2026-12-03T06:55:51.1624662Z ##[group]Runner Image Provisioner
+2026-12-03T06:55:51.1625710Z Hosted Compute Agent
+2026-12-03T06:55:51.1626384Z Version: 20261111.635
+2026-12-03T06:55:51.1627038Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T06:55:51.1627903Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T06:55:51.1628629Z Worker ID: {a2819ed4-f21a-4955-9897-5ebb2dfe59f9}
+2026-12-03T06:55:51.1629420Z Region: eastus
+2026-12-03T06:55:51.1630064Z Cloud: Azure
+2026-12-03T06:55:51.1630986Z ##[endgroup]
+2026-12-03T06:55:51.1632566Z ##[group]Operating System
+2026-12-03T06:55:51.1633291Z Ubuntu
+2026-12-03T06:55:51.1633980Z 26.04.1
+2026-12-03T06:55:51.1634582Z LTS
+2026-12-03T06:55:51.1635178Z ##[endgroup]
+2026-12-03T06:55:51.1635826Z ##[group]Runner Image
+2026-12-03T06:55:51.1636467Z Image: ubuntu-26.04
+2026-12-03T06:55:51.1637933Z Version: 20261122.9.1
+2026-12-03T06:55:51.1640160Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T06:55:51.1643506Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-03T06:55:51.1645478Z ##[endgroup]
+2026-12-03T06:55:51.1647736Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T06:55:51.1651449Z Contents: read
+2026-12-03T06:55:51.1652529Z Metadata: read
+2026-12-03T06:55:51.1653549Z ##[endgroup]
+2026-12-03T06:55:51.1656902Z Secret source: Actions
+2026-12-03T06:55:51.1658586Z Cache mode: write
+2026-12-03T06:55:51.1660379Z Prepare workflow directory
+2026-12-03T06:55:51.2047793Z Prepare all required actions
+2026-12-03T06:55:51.2117677Z Getting action download info
+2026-12-03T06:55:51.6598539Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T06:55:51.7538133Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-03T06:55:51.9494330Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-03T06:55:52.0236836Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T06:55:52.2160837Z Complete job name: Assemble APK
+
+======================================================================
+### Assemble APK/2_Checkout.txt
+======================================================================
+﻿2026-12-03T06:55:52.3130378Z ##[group]Run actions/checkout@v4
+2026-12-03T06:55:52.3131946Z with:
+2026-12-03T06:55:52.3132523Z   repository: baipinaaa/GSXNJ_carck
+2026-12-03T06:55:52.3136855Z   token: ***
+2026-12-03T06:55:52.3137361Z   ssh-strict: true
+2026-12-03T06:55:52.3137873Z   ssh-user: git
+2026-12-03T06:55:52.3138385Z   persist-credentials: true
+2026-12-03T06:55:52.3138962Z   clean: true
+2026-12-03T06:55:52.3139481Z   sparse-checkout-cone-mode: true
+2026-12-03T06:55:52.3140077Z   fetch-depth: 1
+2026-12-03T06:55:52.3140881Z   fetch-tags: false
+2026-12-03T06:55:52.3141443Z   show-progress: true
+2026-12-03T06:55:52.3141960Z   lfs: false
+2026-12-03T06:55:52.3142431Z   submodules: false
+2026-12-03T06:55:52.3142949Z   set-safe-directory: true
+2026-12-03T06:55:52.3143522Z   allow-unsafe-pr-checkout: false
+2026-12-03T06:55:52.3144773Z ##[endgroup]
+2026-12-03T06:55:52.6001616Z Syncing repository: baipinaaa/GSXNJ_carck
+2026-12-03T06:55:52.6005484Z ##[group]Getting Git version info
+2026-12-03T06:55:52.6006792Z Working directory is '/home/runner/work/GSXNJ_carck/GSXNJ_carck'
+2026-12-03T06:55:52.6008762Z [command]/usr/bin/git version
+2026-12-03T06:55:52.6010072Z git version 2.56.1
+2026-12-03T06:55:52.6014946Z ##[endgroup]
+2026-12-03T06:55:52.6031007Z Temporarily overriding HOME='/home/runner/work/_temp/7bc4dcd9-dc6a-4e67-8765-d889ccfc00a6' before making global git config changes
+2026-12-03T06:55:52.6035685Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T06:55:52.6039759Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/GSXNJ_carck/GSXNJ_carck
+2026-12-03T06:55:52.6111286Z Deleting the contents of '/home/runner/work/GSXNJ_carck/GSXNJ_carck'
+2026-12-03T06:55:52.6116032Z ##[group]Initializing the repository
+2026-12-03T06:55:52.6121441Z [command]/usr/bin/git init /home/runner/work/GSXNJ_carck/GSXNJ_carck
+2026-12-03T06:55:52.6256888Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T06:55:52.6261137Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T06:55:52.6265209Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T06:55:52.6268346Z hint: call:
+2026-12-03T06:55:52.6270377Z hint:
+2026-12-03T06:55:52.6272777Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T06:55:52.6275438Z hint:
+2026-12-03T06:55:52.6277957Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T06:55:52.6282268Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T06:55:52.6285625Z hint:
+2026-12-03T06:55:52.6287034Z hint: 	git branch -m <name>
+2026-12-03T06:55:52.6289367Z hint:
+2026-12-03T06:55:52.6292559Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T06:55:52.6297391Z Initialized empty Git repository in /home/runner/work/GSXNJ_carck/GSXNJ_carck/.git/
+2026-12-03T06:55:52.6306132Z [command]/usr/bin/git remote add origin https://github.com/baipinaaa/GSXNJ_carck
+2026-12-03T06:55:52.6352864Z ##[endgroup]
+2026-12-03T06:55:52.6356139Z ##[group]Disabling automatic garbage collection
+2026-12-03T06:55:52.6358979Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T06:55:52.6410094Z ##[endgroup]
+2026-12-03T06:55:52.6413387Z ##[group]Setting up auth
+2026-12-03T06:55:52.6417655Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T06:55:52.6475406Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T06:55:52.7022947Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T06:55:52.7072860Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T06:55:52.7349443Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T06:55:52.7388768Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T06:55:52.7665349Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T06:55:52.7709379Z ##[endgroup]
+2026-12-03T06:55:52.7711560Z ##[group]Fetching the repository
+2026-12-03T06:55:52.7720460Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +473f90a8c38cb4699ef224fba34bb1b0d50cb4f8:refs/remotes/origin/main
+2026-12-03T06:55:53.0048823Z From https://github.com/baipinaaa/GSXNJ_carck
+2026-12-03T06:55:53.0052396Z  * [new ref]         473f90a8c38cb4699ef224fba34bb1b0d50cb4f8 -> origin/main
+2026-12-03T06:55:53.0059347Z ##[endgroup]
+2026-12-03T06:55:53.0062707Z ##[group]Determining the checkout info
+2026-12-03T06:55:53.0066181Z ##[endgroup]
+2026-12-03T06:55:53.0068522Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T06:55:53.0130067Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T06:55:53.0164456Z ##[group]Checking out the ref
+2026-12-03T06:55:53.0168428Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-03T06:55:53.0314194Z Switched to a new branch 'main'
+2026-12-03T06:55:53.0321148Z branch 'main' set up to track 'origin/main'.
+2026-12-03T06:55:53.0328775Z ##[endgroup]
+2026-12-03T06:55:53.0372828Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T06:55:53.0398374Z 473f90a8c38cb4699ef224fba34bb1b0d50cb4f8
+
+======================================================================
+### Assemble APK/3_Set up JDK 17.txt
+======================================================================
+﻿2026-12-03T06:55:53.0848933Z ##[group]Run actions/setup-java@v4
+2026-12-03T06:55:53.0850295Z with:
+2026-12-03T06:55:53.0851430Z   distribution: temurin
+2026-12-03T06:55:53.0852773Z   java-version: 17
+2026-12-03T06:55:53.0853848Z   java-package: jdk
+2026-12-03T06:55:53.0854934Z   check-latest: false
+2026-12-03T06:55:53.0856027Z   server-id: github
+2026-12-03T06:55:53.0857128Z   server-username: GITHUB_ACTOR
+2026-12-03T06:55:53.0858397Z   server-password: GITHUB_TOKEN
+2026-12-03T06:55:53.0859669Z   overwrite-settings: true
+2026-12-03T06:55:53.0860940Z   job-status: success
+2026-12-03T06:55:53.0870840Z   token: ***
+2026-12-03T06:55:53.0871843Z ##[endgroup]
+2026-12-03T06:55:53.2801771Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-03T06:55:53.2820816Z ##[group]Installed distributions
+2026-12-03T06:55:53.2867615Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-03T06:55:53.2869355Z Setting Java 17.0.21+2 as the default
+2026-12-03T06:55:53.2884122Z (node:2435) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T06:55:53.2887731Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T06:55:53.2891176Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-03T06:55:53.3009244Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-03T06:55:53.3011048Z 
+2026-12-03T06:55:53.3011823Z Java configuration:
+2026-12-03T06:55:53.3013601Z   Distribution: temurin
+2026-12-03T06:55:53.3015426Z   Version: 17.0.21+2
+2026-12-03T06:55:53.3017725Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.3019714Z 
+2026-12-03T06:55:53.3021719Z ##[endgroup]
+2026-12-03T06:55:53.3037430Z Creating settings.xml with server-id: github
+2026-12-03T06:55:53.3068915Z Writing to /home/runner/.m2/settings.xml
+
+======================================================================
+### Assemble APK/4_Set up Android SDK.txt
+======================================================================
+﻿2026-12-03T06:55:53.3304362Z ##[group]Run set -e
+2026-12-03T06:55:53.3305525Z [36;1mset -e[0m
+2026-12-03T06:55:53.3307034Z [36;1mSDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"[0m
+2026-12-03T06:55:53.3310296Z [36;1mecho "SDK 根目录: $SDK_ROOT"[0m
+2026-12-03T06:55:53.3312680Z [36;1mecho "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"[0m
+2026-12-03T06:55:53.3315347Z [36;1mecho "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"[0m
+2026-12-03T06:55:53.3317665Z [36;1m[0m
+2026-12-03T06:55:53.3320132Z [36;1mSDKMANAGER=$(find "$SDK_ROOT/cmdline-tools" -maxdepth 2 -name sdkmanager -type f | sort -V | tail -n1)[0m
+2026-12-03T06:55:53.3323238Z [36;1mecho "sdkmanager: $SDKMANAGER"[0m
+2026-12-03T06:55:53.3324674Z [36;1mecho "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"[0m
+2026-12-03T06:55:53.3326045Z [36;1m[0m
+2026-12-03T06:55:53.3326960Z [36;1mecho "--- 已安装的 platform ---"[0m
+2026-12-03T06:55:53.3328322Z [36;1mls "$SDK_ROOT/platforms" 2>/dev/null || true[0m
+2026-12-03T06:55:53.3329719Z [36;1mecho "--- 已安装的 build-tools ---"[0m
+2026-12-03T06:55:53.3331392Z [36;1mls "$SDK_ROOT/build-tools" 2>/dev/null || true[0m
+2026-12-03T06:55:53.3333251Z [36;1m[0m
+2026-12-03T06:55:53.3335105Z [36;1m# AGP 9.x 需要 compileSdk 36；缺就装，已装则跳过（sdkmanager 幂等）。[0m
+2026-12-03T06:55:53.3337897Z [36;1myes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true[0m
+2026-12-03T06:55:53.3341747Z [36;1m"$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools" 2>&1 | tail -20[0m
+2026-12-03T06:55:53.3398490Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:55:53.3400286Z env:
+2026-12-03T06:55:53.3402153Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.3404657Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.3407708Z ##[endgroup]
+2026-12-03T06:55:53.3557200Z SDK 根目录: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.3632335Z sdkmanager: 
+2026-12-03T06:55:53.3634243Z --- 已安装的 platform ---
+2026-12-03T06:55:53.3666725Z android-34
+2026-12-03T06:55:53.3668380Z android-34-ext10
+2026-12-03T06:55:53.3669994Z android-34-ext11
+2026-12-03T06:55:53.3671425Z android-34-ext12
+2026-12-03T06:55:53.3673243Z android-34-ext8
+2026-12-03T06:55:53.3674657Z android-35
+2026-12-03T06:55:53.3675584Z android-35-ext14
+2026-12-03T06:55:53.3676853Z android-35-ext15
+2026-12-03T06:55:53.3677780Z android-36
+2026-12-03T06:55:53.3678657Z android-36-ext18
+2026-12-03T06:55:53.3679593Z android-36-ext19
+2026-12-03T06:55:53.3680811Z android-36.1
+2026-12-03T06:55:53.3681737Z android-37.0
+2026-12-03T06:55:53.3682619Z android-37.1
+2026-12-03T06:55:53.3683503Z android-37.2
+2026-12-03T06:55:53.3684446Z android-37.2-beta1
+2026-12-03T06:55:53.3685412Z android-37.2-beta2
+2026-12-03T06:55:53.3686378Z android-37.2-beta3
+2026-12-03T06:55:53.3687457Z --- 已安装的 build-tools ---
+2026-12-03T06:55:53.3699565Z 34.0.0
+2026-12-03T06:55:53.3700449Z 35.0.0
+2026-12-03T06:55:53.3701482Z 35.0.1
+2026-12-03T06:55:53.3702391Z 36.0.0
+2026-12-03T06:55:53.3704085Z 36.1.0
+2026-12-03T06:55:53.3705850Z 37.0.0
+2026-12-03T06:55:53.3750976Z yes: standard output: Broken pipe
+2026-12-03T06:55:53.3782101Z /home/runner/work/_temp/b714df39-4d96-4837-a44b-4daae97241b8.sh: line 18: : command not found
+
+======================================================================
+### Assemble APK/5_Cache Gradle.txt
+======================================================================
+﻿2026-12-03T06:55:53.4781599Z ##[group]Run actions/cache@v4
+2026-12-03T06:55:53.4783146Z with:
+2026-12-03T06:55:53.4784449Z   path: ~/.gradle/caches
+~/.gradle/wrapper
+
+2026-12-03T06:55:53.4787010Z   key: Linux-gradle-bb02cabd1e8325ee6b77caacd7999eb42c6c18b5fbb5b2f9c669205562a45bc1
+2026-12-03T06:55:53.4789629Z   restore-keys: Linux-gradle-
+
+2026-12-03T06:55:53.4791390Z   enableCrossOsArchive: false
+2026-12-03T06:55:53.4792927Z   fail-on-cache-miss: false
+2026-12-03T06:55:53.4794362Z   lookup-only: false
+2026-12-03T06:55:53.4795688Z   save-always: false
+2026-12-03T06:55:53.4796961Z env:
+2026-12-03T06:55:53.4798631Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.4801841Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.4804180Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.4805952Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.4807651Z   SDKMANAGER: 
+2026-12-03T06:55:53.4808906Z ##[endgroup]
+2026-12-03T06:55:53.5961480Z (node:2476) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T06:55:53.5966451Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T06:55:53.8247846Z Cache not found for input keys: Linux-gradle-bb02cabd1e8325ee6b77caacd7999eb42c6c18b5fbb5b2f9c669205562a45bc1, Linux-gradle-
+
+======================================================================
+### Assemble APK/6_Grant execute permission for gradlew.txt
+======================================================================
+﻿2026-12-03T06:55:53.8386264Z ##[group]Run chmod +x gradlew
+2026-12-03T06:55:53.8387454Z [36;1mchmod +x gradlew[0m
+2026-12-03T06:55:53.8425289Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:55:53.8426334Z env:
+2026-12-03T06:55:53.8427618Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8429600Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8431490Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8432777Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8433998Z   SDKMANAGER: 
+2026-12-03T06:55:53.8434871Z ##[endgroup]
+
+======================================================================
+### Assemble APK/7_Verify signing secrets are present.txt
+======================================================================
+﻿2026-12-03T06:55:53.8638257Z ##[group]Run if [ -z "$KEYSTORE_B64" ]; then
+2026-12-03T06:55:53.8639600Z [36;1mif [ -z "$KEYSTORE_B64" ]; then[0m
+2026-12-03T06:55:53.8641300Z [36;1m  echo "::error::缺少 Secret SIGNING_KEYSTORE_BASE64，无法进行 release 签名"[0m
+2026-12-03T06:55:53.8642808Z [36;1m  exit 1[0m
+2026-12-03T06:55:53.8643690Z [36;1mfi[0m
+2026-12-03T06:55:53.8644710Z [36;1mecho "签名 Secrets 已就绪（长度为 ${#KEYSTORE_B64} 字符）"[0m
+2026-12-03T06:55:53.8680667Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:55:53.8681700Z env:
+2026-12-03T06:55:53.8682911Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8684846Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8686483Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8687747Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8688933Z   SDKMANAGER: 
+2026-12-03T06:55:53.8754209Z   KEYSTORE_B64: ***
+2026-12-03T06:55:53.8755248Z ##[endgroup]
+2026-12-03T06:55:53.8831492Z 签名 Secrets 已就绪（长度为 3644 字符）
+
+======================================================================
+### Assemble APK/8_Build release APK.txt
+======================================================================
+﻿2026-12-03T06:55:53.8922930Z ##[group]Run ./gradlew :app:assembleRelease --no-daemon --stacktrace
+2026-12-03T06:55:53.8924752Z [36;1m./gradlew :app:assembleRelease --no-daemon --stacktrace[0m
+2026-12-03T06:55:53.8961374Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:55:53.8962402Z env:
+2026-12-03T06:55:53.8963605Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8965514Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:55:53.8967142Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8968381Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:55:53.8969559Z   SDKMANAGER: 
+2026-12-03T06:55:53.9034040Z   SIGNING_KEYSTORE_BASE64: ***
+2026-12-03T06:55:53.9035317Z   SIGNING_STORE_PASSWORD: ***
+2026-12-03T06:55:53.9036480Z   SIGNING_KEY_ALIAS: ***
+2026-12-03T06:55:53.9037619Z   SIGNING_KEY_PASSWORD: ***
+2026-12-03T06:55:53.9038704Z ##[endgroup]
+2026-12-03T06:55:55.6822818Z Fetching distribution.
+2026-12-03T06:55:55.6823697Z Downloading https://services.gradle.org/distributions/gradle-9.5.1-bin.zip
+2026-12-03T06:55:58.4155559Z .............10%.............20%..............30%.............40%.............50%..............60%.............70%..............80%.............90%.............100%
+2026-12-03T06:55:59.9224159Z 
+2026-12-03T06:55:59.9225554Z Welcome to Gradle 9.5.1!
+2026-12-03T06:55:59.9226698Z 
+2026-12-03T06:55:59.9227523Z Here are the highlights of this release:
+2026-12-03T06:55:59.9228945Z  - Task provenance in reports and failure messages
+2026-12-03T06:55:59.9230349Z  - Type-safe accessors for precompiled Kotlin Settings plugins
+2026-12-03T06:55:59.9231789Z 
+2026-12-03T06:55:59.9233259Z For more details see https://docs.gradle.org/9.5.1/release-notes.html
+2026-12-03T06:55:59.9234561Z 
+2026-12-03T06:56:00.0222719Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-03T06:56:01.4218592Z Daemon will be stopped at the end of the build 
+2026-12-03T06:56:49.5239396Z > Task :app:preBuild UP-TO-DATE
+2026-12-03T06:56:49.5241143Z > Task :app:preReleaseBuild UP-TO-DATE
+2026-12-03T06:56:49.7226669Z > Task :app:mergeReleaseJniLibFolders
+2026-12-03T06:56:49.9218191Z > Task :app:mergeReleaseNativeLibs NO-SOURCE
+2026-12-03T06:56:49.9223337Z > Task :app:stripReleaseDebugSymbols NO-SOURCE
+2026-12-03T06:56:49.9251112Z > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+2026-12-03T06:56:49.9252200Z > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+2026-12-03T06:56:49.9253064Z > Task :app:generateReleaseResources
+2026-12-03T06:56:49.9253871Z > Task :app:checkReleaseDuplicateClasses
+2026-12-03T06:56:50.0243530Z > Task :app:packageReleaseResources
+2026-12-03T06:56:50.0271309Z > Task :app:processReleaseNavigationResources
+2026-12-03T06:56:50.4234104Z > Task :app:javaPreCompileRelease
+2026-12-03T06:56:50.4252105Z > Task :app:checkReleaseAarMetadata
+2026-12-03T06:56:50.4283886Z > Task :app:mapReleaseSourceSetPaths
+2026-12-03T06:56:50.5241196Z > Task :app:parseReleaseLocalResources
+2026-12-03T06:56:50.7228181Z > Task :app:compileReleaseNavigationResources
+2026-12-03T06:56:50.7271491Z > Task :app:mergeReleaseResources
+2026-12-03T06:56:50.7272900Z > Task :app:createReleaseCompatibleScreenManifests
+2026-12-03T06:56:50.7306998Z > Task :app:generateReleaseRFile
+2026-12-03T06:56:50.7332813Z > Task :app:extractDeepLinksRelease
+2026-12-03T06:56:50.8221799Z > Task :app:compileReleaseKotlin NO-SOURCE
+2026-12-03T06:56:57.2231760Z > Task :app:compileReleaseJavaWithJavac
+2026-12-03T06:56:57.2246280Z > Task :app:processReleaseMainManifest
+2026-12-03T06:56:57.4237345Z > Task :app:processReleaseManifest
+2026-12-03T06:56:57.4271331Z > Task :app:desugarReleaseFileDependencies
+2026-12-03T06:56:57.4297582Z > Task :app:mergeReleaseStartupProfile
+2026-12-03T06:57:07.8261505Z > Task :app:generateReleaseAssets UP-TO-DATE
+2026-12-03T06:57:07.8262713Z > Task :app:mergeReleaseArtProfile
+2026-12-03T06:57:07.8301197Z > Task :app:mergeReleaseAssets
+2026-12-03T06:57:07.8381209Z > Task :app:compressReleaseAssets
+2026-12-03T06:57:07.9217214Z > Task :app:extractReleaseVersionControlInfo
+2026-12-03T06:57:07.9240171Z > Task :app:extractProguardFiles
+2026-12-03T06:57:08.6217069Z > Task :app:generateReleaseLintVitalReportModel
+2026-12-03T06:57:08.8217115Z > Task :app:mergeExtDexRelease
+2026-12-03T06:57:12.7250990Z > Task :app:processReleaseJavaRes
+2026-12-03T06:57:12.8244126Z > Task :app:processReleaseManifestForPackage
+2026-12-03T06:57:12.8261142Z > Task :app:collectReleaseDependencies
+2026-12-03T06:57:13.0218900Z > Task :app:sdkReleaseDependencyData
+2026-12-03T06:57:13.0256774Z > Task :app:validateSigningRelease
+2026-12-03T06:57:13.0271837Z > Task :app:writeReleaseAppMetadata
+2026-12-03T06:57:13.0272809Z > Task :app:writeReleaseSigningConfigVersions
+2026-12-03T06:57:13.1217454Z > Task :app:mergeReleaseJavaResource
+2026-12-03T06:57:13.1261420Z > Task :app:processReleaseResources
+2026-12-03T06:57:13.4221639Z > Task :app:dexBuilderRelease
+2026-12-03T06:57:13.5232241Z > Task :app:mergeReleaseGlobalSynthetics
+2026-12-03T06:57:13.5281262Z > Task :app:optimizeReleaseResources
+2026-12-03T06:57:14.2217015Z > Task :app:mergeDexRelease
+2026-12-03T06:57:14.2231445Z > Task :app:compileReleaseArtProfile
+2026-12-03T06:57:19.8221476Z > Task :app:lintVitalAnalyzeRelease
+2026-12-03T06:57:19.8241563Z > Task :app:lintVitalReportRelease
+2026-12-03T06:57:19.8242301Z > Task :app:lintVitalRelease
+2026-12-03T06:57:20.3216636Z > Task :app:packageRelease
+2026-12-03T06:57:20.3221937Z > Task :app:createReleaseApkListingFileRedirect
+2026-12-03T06:57:20.3222946Z > Task :app:assembleRelease
+2026-12-03T06:57:20.3223703Z > Task :app:wipeSigningMaterial
+2026-12-03T06:57:20.3224277Z 
+2026-12-03T06:57:20.3224703Z BUILD SUCCESSFUL in 1m 25s
+2026-12-03T06:57:20.3959188Z 46 actionable tasks: 46 executed
+2026-12-03T06:57:20.3974274Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
+
+======================================================================
+### Assemble APK/10_Rename APK.txt
+======================================================================
+﻿2026-12-03T06:57:20.6202106Z ##[group]Run set -e
+2026-12-03T06:57:20.6202445Z [36;1mset -e[0m
+2026-12-03T06:57:20.6202691Z [36;1mTYPE="release"[0m
+2026-12-03T06:57:20.6203060Z [36;1mSRC=$(find app/build/outputs/apk/$TYPE -name '*.apk' | head -n1)[0m
+2026-12-03T06:57:20.6203541Z [36;1m[ -n "$SRC" ] || { echo "::error::没找到 $TYPE APK"; exit 1; }[0m
+2026-12-03T06:57:20.6203984Z [36;1mDEST="app/build/outputs/VpgCrack-1.0-$TYPE.apk"[0m
+2026-12-03T06:57:20.6204331Z [36;1mcp "$SRC" "$DEST"[0m
+2026-12-03T06:57:20.6204617Z [36;1mecho "APK=$PWD/$DEST" >> "$GITHUB_ENV"[0m
+2026-12-03T06:57:20.6204944Z [36;1mls -lh "$DEST"[0m
+2026-12-03T06:57:20.6237287Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:57:20.6237570Z env:
+2026-12-03T06:57:20.6237918Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:20.6238462Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:20.6238898Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:57:20.6239250Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:57:20.6239588Z   SDKMANAGER: 
+2026-12-03T06:57:20.6239812Z ##[endgroup]
+2026-12-03T06:57:20.6383142Z -rw-r--r-- 1 runner runner 646K Dec  3 06:57 app/build/outputs/VpgCrack-1.0-release.apk
+
+======================================================================
+### Assemble APK/11_Verify APK signature.txt
+======================================================================
+﻿2026-12-03T06:57:20.6423430Z ##[group]Run set -e
+2026-12-03T06:57:20.6423748Z [36;1mset -e[0m
+2026-12-03T06:57:20.6423982Z [36;1mecho "产物: $APK"[0m
+2026-12-03T06:57:20.6424419Z [36;1mAPKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n1)[0m
+2026-12-03T06:57:20.6424894Z [36;1mecho "apksigner: $APKSIGNER"[0m
+2026-12-03T06:57:20.6425318Z [36;1m"$APKSIGNER" verify --print-certs --verbose "$APK" | tee /tmp/verify.txt[0m
+2026-12-03T06:57:20.6425769Z [36;1mecho "--- 证书摘要 ---"[0m
+2026-12-03T06:57:20.6426165Z [36;1m# 新版 apksigner 输出是 "V3.0 Signer: certificate SHA-256 digest: ..."，[0m
+2026-12-03T06:57:20.6426639Z [36;1m# 老版是 "Signer #1 certificate SHA-256 digest: ..."，两种都匹配。[0m
+2026-12-03T06:57:20.6427325Z [36;1mgrep -iE "(Signer #[0-9]+|V[0-9.]+ Signer): certificate SHA-256 digest" /tmp/verify.txt[0m
+2026-12-03T06:57:20.6427772Z [36;1mecho "--- 签名方案 ---"[0m
+2026-12-03T06:57:20.6428132Z [36;1mgrep -iE "Verified using v[0-9.]+ scheme.*: true" /tmp/verify.txt[0m
+2026-12-03T06:57:20.6459557Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:57:20.6459876Z env:
+2026-12-03T06:57:20.6460204Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:20.6460937Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:20.6461377Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:57:20.6461694Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:57:20.6462002Z   SDKMANAGER: 
+2026-12-03T06:57:20.6462416Z   APK: /home/runner/work/GSXNJ_carck/GSXNJ_carck/lsposed/app/build/outputs/VpgCrack-1.0-release.apk
+2026-12-03T06:57:20.6462897Z ##[endgroup]
+2026-12-03T06:57:20.6514112Z 产物: /home/runner/work/GSXNJ_carck/GSXNJ_carck/lsposed/app/build/outputs/VpgCrack-1.0-release.apk
+2026-12-03T06:57:20.8087191Z apksigner: /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner
+2026-12-03T06:57:21.0530039Z Verifies
+2026-12-03T06:57:21.0548961Z Verified using v1 scheme (JAR signing): false
+2026-12-03T06:57:21.0551484Z Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-03T06:57:21.0552634Z Verified using v3 scheme (APK Signature Scheme v3): true
+2026-12-03T06:57:21.0553706Z Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+2026-12-03T06:57:21.0554802Z Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+2026-12-03T06:57:21.0555561Z Verified using v4 scheme (APK Signature Scheme v4): false
+2026-12-03T06:57:21.0556183Z Verified for SourceStamp: false
+2026-12-03T06:57:21.0556641Z Number of signers: 1
+2026-12-03T06:57:21.0557312Z V3.0 Signer: certificate DN: CN=VpgCrack, OU=Deva, O=Deva, L=Beijing, ST=Beijing, C=CN
+2026-12-03T06:57:21.0559071Z V3.0 Signer: certificate SHA-256 digest: 882d36a0109e84db5124f24385f5a066ed1937ec2c505c4b48ffcfea8f53fd04
+2026-12-03T06:57:21.0560370Z V3.0 Signer: certificate SHA-1 digest: 551a712843cf6af96e0a2405e544c2be3acb2a72
+2026-12-03T06:57:21.0563877Z V3.0 Signer: certificate MD5 digest: 0ca1d50ae8a596db5cc8dda157df7728
+2026-12-03T06:57:21.0564964Z V3.0 Signer: key algorithm: RSA
+2026-12-03T06:57:21.0565677Z V3.0 Signer: key size (bits): 2048
+2026-12-03T06:57:21.0566907Z V3.0 Signer: public key SHA-256 digest: 80424411849f2a97bae2e5a70f4a267918ea013f0829b8724ee5a1835ea29580
+2026-12-03T06:57:21.0568142Z V3.0 Signer: public key SHA-1 digest: bf81f5b24d41ec2ddb87da2af9f4f77d1bf71d86
+2026-12-03T06:57:21.0569137Z V3.0 Signer: public key MD5 digest: 77cf284de9f17dcd27db7c879e4b4cb3
+2026-12-03T06:57:21.0641515Z --- 证书摘要 ---
+2026-12-03T06:57:21.0658259Z V3.0 Signer: certificate SHA-256 digest: 882d36a0109e84db5124f24385f5a066ed1937ec2c505c4b48ffcfea8f53fd04
+2026-12-03T06:57:21.0660187Z --- 签名方案 ---
+2026-12-03T06:57:21.0674741Z Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-03T06:57:21.0675239Z Verified using v3 scheme (APK Signature Scheme v3): true
+
+======================================================================
+### Assemble APK/12_Upload APK.txt
+======================================================================
+﻿2026-12-03T06:57:21.0743992Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T06:57:21.0744329Z with:
+2026-12-03T06:57:21.0744568Z   name: VpgCrack-release-4
+2026-12-03T06:57:21.0744849Z   path: lsposed/app/build/outputs/*.apk
+2026-12-03T06:57:21.0745148Z   if-no-files-found: error
+2026-12-03T06:57:21.0745422Z   retention-days: 30
+2026-12-03T06:57:21.0745661Z   compression-level: 6
+2026-12-03T06:57:21.0745896Z   overwrite: false
+2026-12-03T06:57:21.0746135Z   include-hidden-files: false
+2026-12-03T06:57:21.0746401Z env:
+2026-12-03T06:57:21.0746719Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:21.0747237Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T06:57:21.0747667Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T06:57:21.0747985Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T06:57:21.0748282Z   SDKMANAGER: 
+2026-12-03T06:57:21.0748882Z   APK: /home/runner/work/GSXNJ_carck/GSXNJ_carck/lsposed/app/build/outputs/VpgCrack-1.0-release.apk
+2026-12-03T06:57:21.0749390Z ##[endgroup]
+2026-12-03T06:57:21.2541367Z (node:2874) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T06:57:21.2544211Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T06:57:21.2645826Z With the provided path, there will be 1 file uploaded
+2026-12-03T06:57:21.2648278Z Artifact name is valid!
+2026-12-03T06:57:21.2649020Z Root directory input is valid!
+2026-12-03T06:57:21.6185353Z Beginning upload of artifact content to blob storage
+2026-12-03T06:57:21.6697859Z (node:2874) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T06:57:21.7181444Z Uploaded bytes 653673
+2026-12-03T06:57:21.7335124Z Finished uploading artifact content to blob storage!
+2026-12-03T06:57:21.7336248Z SHA256 digest of uploaded artifact zip is 5f02f2c84e70c1311f03f6e70609634c376948abd170aecad6774315d8001394
+2026-12-03T06:57:21.7338277Z Finalizing artifact upload
+2026-12-03T06:57:22.2135082Z Artifact VpgCrack-release-4.zip successfully finalized. Artifact ID 15694750971
+2026-12-03T06:57:22.2136599Z Artifact VpgCrack-release-4 has been successfully uploaded! Final size is 653673 bytes. Artifact ID is 15694750971
+2026-12-03T06:57:22.2145093Z Artifact download URL: https://github.com/baipinaaa/GSXNJ_carck/actions/runs/47053811930/artifacts/15694750971
+
+======================================================================
+### Assemble APK/24_Post Cache Gradle.txt
+======================================================================
+﻿2026-12-03T06:57:22.3647833Z Post job cleanup.
+2026-12-03T06:57:22.4775379Z (node:2902) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T06:57:22.4776160Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T06:57:22.4963655Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/GSXNJ_carck/GSXNJ_carck --files-from manifest.txt --use-compress-program zstdmt
+2026-12-03T06:57:24.9869693Z (node:2902) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T06:57:25.9712047Z Sent 2310573 of 472072621 (0.5%), 2.2 MBs/sec
+2026-12-03T06:57:26.5937647Z Sent 472072621 of 472072621 (100.0%), 277.2 MBs/sec
+2026-12-03T06:57:26.8016471Z Cache saved with key: Linux-gradle-bb02cabd1e8325ee6b77caacd7999eb42c6c18b5fbb5b2f9c669205562a45bc1
+
+======================================================================
+### Assemble APK/25_Post Set up JDK 17.txt
+======================================================================
+﻿2026-12-03T06:57:26.8207210Z Post job cleanup.
+2026-12-03T06:57:26.9582399Z (node:2942) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T06:57:26.9583931Z (Use `node --trace-deprecation ...` to show where the warning was created)
+
+======================================================================
+### Assemble APK/26_Post Checkout.txt
+======================================================================
+﻿2026-12-03T06:57:26.9809129Z Post job cleanup.
+2026-12-03T06:57:27.0843422Z [command]/usr/bin/git version
+2026-12-03T06:57:27.0902495Z git version 2.56.1
+2026-12-03T06:57:27.0935440Z Temporarily overriding HOME='/home/runner/work/_temp/aedd8677-6b8d-4239-b3b7-cc43efe933bf' before making global git config changes
+2026-12-03T06:57:27.0961567Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T06:57:27.0991494Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/GSXNJ_carck/GSXNJ_carck
+2026-12-03T06:57:27.1051951Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T06:57:27.1054363Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T06:57:27.1363033Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T06:57:27.1390323Z http.https://github.com/.extraheader
+2026-12-03T06:57:27.1393574Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T06:57:27.1449495Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T06:57:27.1815803Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T06:57:27.1866471Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+
+======================================================================
+### Assemble APK/27_Complete job.txt
+======================================================================
+﻿2026-12-03T06:57:27.2372774Z Cleaning up orphan processes
+2026-12-03T06:57:27.2769097Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
