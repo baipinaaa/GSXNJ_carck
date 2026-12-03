@@ -28,6 +28,10 @@ work/signing/
 .DS_Store
 Thumbs.db
 
+# CI 运行日志（由 work/rev/gh_runs.py 拉取，只做本地排查，绝不入库）
+run_*_logs.txt
+/tmp_logs/
+
 # 原始样本与临时产物
 *.apk
 __pycache__/
