@@ -95,13 +95,10 @@ android {
         }
     }
 
-    // CI 里统一产物名，方便 artifact 上传和后续核对。
-    applicationVariants.all {
-        outputs.all {
-            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
-            output.outputFileName = "VpgCrack-${defaultConfig.versionName}-${buildType.name}.apk"
-        }
-    }
+    // 产物重命名放在 workflow 里做，不用 androidComponents/variant API。
+    // 原因：AGP 9.x 移除了 applicationVariants，而新 API 的 VariantOutput.outputFileName
+    // 在不同小版本间签名变过（9.2 是 Property<String>，更早是 String），
+    // 绑死在构建脚本里会让 CI 随 AGP 升级而红。重命名是 shell 的一行事，交给 CI 更稳。
 }
 
 dependencies {

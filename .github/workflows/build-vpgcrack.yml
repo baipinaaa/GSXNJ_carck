@@ -110,12 +110,22 @@ jobs:
         run: |
           ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
-      - name: Verify APK signature
-        if: ${{ github.event.inputs.build_type != 'debug' }}
+      - name: Rename APK
         working-directory: lsposed
         run: |
           set -e
-          APK=$(find app/build/outputs/apk/release -name '*.apk' | head -n1)
+          TYPE="${{ github.event.inputs.build_type || 'release' }}"
+          SRC=$(find app/build/outputs/apk/$TYPE -name '*.apk' | head -n1)
+          [ -n "$SRC" ] || { echo "::error::没找到 $TYPE APK"; exit 1; }
+          DEST="app/build/outputs/VpgCrack-1.0-$TYPE.apk"
+          cp "$SRC" "$DEST"
+          echo "APK=$PWD/$DEST" >> "$GITHUB_ENV"
+          ls -lh "$DEST"
+
+      - name: Verify APK signature
+        if: ${{ github.event.inputs.build_type != 'debug' }}
+        run: |
+          set -e
           echo "产物: $APK"
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n1)
           echo "apksigner: $APKSIGNER"
@@ -127,7 +137,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: VpgCrack-${{ github.event.inputs.build_type || 'release' }}-${{ github.run_number }}
-          path: lsposed/app/build/outputs/apk/**/*.apk
+          path: lsposed/app/build/outputs/*.apk
           if-no-files-found: error
           retention-days: 30
 
