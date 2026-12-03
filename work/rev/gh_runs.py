@@ -11,7 +11,9 @@ import io
 import json
 import os
 import sys
+import tempfile
 import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -60,15 +62,21 @@ def jobs(run_id):
 
 
 def download_logs(run_id):
-    """日志接口返回 zip，这里直接解出来按需打印。"""
+    """日志接口返回 zip，这里直接解出来写到临时目录。
+
+    注意：写到系统临时目录而不是当前工作目录 —— 之前把日志落在仓库根目录，
+    随后 `git add -A` 就把它们一并提交了。日志是排查用的中间产物，不该进版本库。
+    """
     try:
         _, buf = call("GET", f"/repos/{REPO}/actions/runs/{run_id}/logs",
                       accept="application/vnd.github+json", raw=True)
     except urllib.error.HTTPError as e:
         print(f"!! 取日志失败 HTTP {e.code}")
-        return
+        return None
     zf = zipfile.ZipFile(io.BytesIO(buf))
-    out_path = f"run_{run_id}_logs.txt"
+    out_dir = os.environ.get("CI_LOG_DIR") or tempfile.gettempdir()
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, f"run_{run_id}_logs.txt")
     with open(out_path, "w", encoding="utf-8") as fh:
         for name in zf.namelist():
             fh.write(f"\n{'=' * 70}\n### {name}\n{'=' * 70}\n")
