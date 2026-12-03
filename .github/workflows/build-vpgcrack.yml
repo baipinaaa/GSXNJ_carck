@@ -131,7 +131,11 @@ jobs:
           echo "apksigner: $APKSIGNER"
           "$APKSIGNER" verify --print-certs --verbose "$APK" | tee /tmp/verify.txt
           echo "--- 证书摘要 ---"
-          grep -i "Signer #1 certificate SHA-256" /tmp/verify.txt
+          # 新版 apksigner 输出是 "V3.0 Signer: certificate SHA-256 digest: ..."，
+          # 老版是 "Signer #1 certificate SHA-256 digest: ..."，两种都匹配。
+          grep -iE "(Signer #[0-9]+|V[0-9.]+ Signer): certificate SHA-256 digest" /tmp/verify.txt
+          echo "--- 签名方案 ---"
+          grep -iE "Verified using v[0-9.]+ scheme.*: true" /tmp/verify.txt
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
