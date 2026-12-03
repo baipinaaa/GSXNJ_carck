@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:label="VPhoneGaGa 解锁"
+        android:supportsRtl="true">
+
+        <!-- 旧式 Xposed 模块标记，LSPosed 仍然读取，用于在模块列表里显示 -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="解锁 VPhoneGaGa 5.3.2 的 VIP 判权：并发实例、Vulkan/Magisk/Android10/Tablet/64bitOnly/CustomRoot 功能位、启动广告、强制更新。" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+        <meta-data
+            android:name="xposedsharedprefs"
+            android:value="true" />
+
+    </application>
+
+</manifest>

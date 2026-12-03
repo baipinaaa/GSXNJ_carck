@@ -1,0 +1,17 @@
+# 构建产物
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
+
+# 签名材料绝不入库
+*.jks
+*.keystore
+*.b64
+keystore.properties
+signing/
+
+# 系统杂项
+.DS_Store
+Thumbs.db

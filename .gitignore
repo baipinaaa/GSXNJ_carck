@@ -1,0 +1,34 @@
+# 构建产物
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
+
+# 签名材料绝不入库
+*.jks
+*.keystore
+*.b64
+keystore.properties
+signing/
+
+# 大体积反编译产物（本地分析用，不入库）
+work/apk/
+work/lib64/
+work/smali4/
+work/dxcache/
+work/src/
+work/str/
+work/*.dex
+work/*.apk
+work/*.so
+work/signing/
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+
+# 原始样本与临时产物
+*.apk
+__pycache__/
+*.pyc

@@ -1,0 +1,103 @@
+package com.deva.vpgcrack;
+
+/**
+ * 目标包的所有常量与反射用的名字集中在这里。
+ * 所有类名/方法签名都来自对 com.vphonegaga.titan_arm64_5.3.2.apk 的静态取证
+ * （见 work/破解方案_理论.md 与 work/付费体系逆向分析.md），不要在运行期"猜"。
+ */
+public final class Target {
+
+    /** 目标包名。 */
+    public static final String PKG = "com.vphonegaga.titan";
+
+    // ---- 类名 ----
+    public static final String C_USER = "com.vphonegaga.titan.user.User";
+    public static final String C_USER_BUILDER = "com.vphonegaga.titan.user.User$Builder";
+    public static final String C_USER_MGR = "com.vphonegaga.titan.user.UserMgr";
+    public static final String C_USER_INFO = "com.vphonegaga.titan.user.UserInfo";
+    public static final String C_MATERIAL = "com.vphonegaga.titan.personalcenter.beans.MaterialBean$Material";
+    public static final String C_MNA = "com.vphonegaga.titan.MyNativeActivity";
+    public static final String C_AD_HELPER = "com.vphonegaga.titan.ads.ADHelper";
+    public static final String C_AD_CB = "com.vphonegaga.titan.ads.IADLoadCallback";
+    public static final String C_UPDATE = "com.vphonegaga.titan.module.update.AppUpdateModule";
+    public static final String C_CONFIG_MGR = "com.vphonegaga.titan.roles.ConfigMgr";
+
+    // ---- User 字段 / 方法 ----
+    public static final String F_USER_IS_VIP = "isVip";
+    public static final String M_IS_VIP = "isVip";
+    public static final String M_SET_VIP = "setVip";
+
+    // ---- UserMgr 字段 / 方法 ----
+    public static final String F_UM_LOGIN_STATE = "loginState";
+    public static final String F_UM_USER = "user";
+    public static final String F_UM_VIP_MATERIAL = "vipMaterial";
+    public static final String M_UM_GET_INSTANCE = "getInstance";
+    public static final String M_UM_GET_VIP_MATERIAL = "getVipMaterial";
+    public static final String M_UM_IS_TEST_VIP_LOGIN = "isTestVipLogin";
+    public static final String M_UM_IS_UPDATE_USER_NEEDED = "isUpdateUserNeeded";
+
+    // ---- UserInfo 字段 / 方法 ----
+    public static final String F_UI_LOGIN_STATE = "loginState";
+    public static final String F_UI_USER = "user";
+    public static final String M_UI_GET_INSTANCE = "getInstance";
+    public static final String M_UI_INITIALIZE = "initialize";
+    public static final String M_UI_IS_LOGIN = "isLogin";
+    public static final String M_UI_ON_USER_LOGIN = "onUserLogin";
+
+    /** UserInfo 里 7 个 Material 字段（id 1..7），顺序即 MaterialBean 的 id。 */
+    public static final String[] UI_MATERIAL_FIELDS = {
+            "rootMaterial",          // id 1  super_root   （本地权益，不需要服务端发料）
+            "vulkanMaterial",        // id 2  vulkan
+            "magiskMaterial",        // id 3  magisk
+            "android10Material",     // id 4  android10
+            "tabletModeMaterial",    // id 5  tablet
+            "only64bitRomMaterial",  // id 6  64_bit_only
+            "customRootMaterial",    // id 7  custom_root
+    };
+
+    // ---- Material 字段 / 方法 ----
+    public static final String F_M_ENABLE = "enable";
+    public static final String F_M_ERROR_CODE = "errorCode";
+    public static final String F_M_STATUS = "status";
+    public static final String F_M_EXPIRED_TIME = "expired_time";
+    public static final String F_M_EXPIRED_TEXT = "expiredTimeText";
+    public static final String F_M_LOCAL_DEFAULT_ENABLE = "localDefaultEnable";
+    public static final String M_M_GET_ERROR_CODE = "getErrorCode";
+    public static final String M_M_GET_STATUS = "getStatus";
+    public static final String M_M_GET_EXPIRED_TIME = "getExpired_time";
+    public static final String M_M_SET_STATUS = "setStatus";
+    public static final String M_M_SET_ERROR_CODE = "setErrorCode";
+    public static final String M_M_SET_EXPIRED_TIME = "setExpired_time";
+
+    /** 契约里"永久"的判定基准：2100-01-01 00:00:00（秒）。 */
+    public static final long FOREVER_SECONDS = 4102416000L;
+
+    // ---- VPhoneManager ----
+    // 并发闸门不单独 Hook：VPhoneManager.startInstance 里 `if-nez v11` 的 v11 就是
+    // UserMgr.getUser().isVip()，靠 User.isVip() 恒真即可让该分支永不成立。
+
+    // ---- HomePageSingleInstanceHolder ----
+    public static final String C_HOLDER_SINGLE = "com.vphonegaga.titan.homepage.HomePageSingleInstanceHolder";
+    public static final String M_HOLDER_POP_VIP = "popVipRequiredDialog";
+
+    // ---- RomManager ----
+    public static final String C_ROM_MANAGER = "com.vphonegaga.titan.module.RomManager";
+
+    // ---- MyNativeActivity ----
+    public static final String M_MNA_POP_VIP_DIALOG = "popRequireVIPDialog";
+    public static final String M_MNA_POP_VIP_DIALOG_CUSTOM = "popRequireVIPDialogCustom";
+    public static final String M_MNA_CHECK_ENABLE_USER_FEATURE = "checkEnableUserFeature";
+
+    // ---- ADHelper ----
+    public static final String M_AD_LOAD_START = "loadStartAd";
+    public static final String M_AD_LOAD_SPLASH = "loadSplashAd";
+    public static final String M_AD_LOAD_LAUNCHER = "loadLauncherAD";
+    public static final String M_AD_ON_LOAD_RESULT = "onADLoadResult";
+
+    // ---- AppUpdateModule ----
+    public static final String M_UPD_ASYNC = "asyncCheckUpdate";
+    public static final String M_UPD_SYNC = "syncCheckUpdate";
+
+    private Target() {
+    }
+}

@@ -1,0 +1,7 @@
+minApiVersion=101
+targetApiVersion=102
+name=VPhoneGaGa 解锁
+description=解锁 VPhoneGaGa 5.3.2 的 VIP 判权：并发实例、Vulkan/Magisk/Android10/Tablet/64bitOnly/CustomRoot 功能位、启动广告、强制更新。
+author=deva
+version=1.0
+versionCode=1
