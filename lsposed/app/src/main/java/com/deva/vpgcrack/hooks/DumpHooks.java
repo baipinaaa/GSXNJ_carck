@@ -138,11 +138,12 @@ public final class DumpHooks {
         }
 
         // ---- Service 侧：入口参数 ----
+        // 真实签名 downloadRom(IIZJJLRomDownloadHelper$DownloadRomCallback;)Z —— 6 个参数。
         if (cService != null) {
             boolean hooked = false;
             for (Method m : cService.getDeclaredMethods()) {
                 if (!"downloadRom".equals(m.getName())) continue;
-                if (m.getParameterTypes().length != 7) continue;
+                if (m.getParameterTypes().length != 6) continue;
                 try {
                     m.setAccessible(true);
                     xp.hook(m)
@@ -153,19 +154,20 @@ public final class DumpHooks {
                                         + ", romVersion=" + chain.getArg(1)
                                         + ", is64bit=" + chain.getArg(2)
                                         + ", crc32=" + chain.getArg(3)
-                                        + ", uncompressedSize=" + chain.getArg(4) + ")");
+                                        + ", uncompressedSize=" + chain.getArg(4)
+                                        + ", callback=" + chain.getArg(5) + ")");
                                 Object r = chain.proceed();
                                 Logs.i("ROM Service.downloadRom -> " + r);
                                 return r;
                             });
-                    Logs.i("DumpHooks: 已挂 Service.downloadRom(7参)");
+                    Logs.i("DumpHooks: 已挂 Service.downloadRom(6参)");
                     hooked = true;
                     break;
                 } catch (Throwable t) {
                     Logs.e("DumpHooks: hook Service.downloadRom 失败", t);
                 }
             }
-            if (!hooked) Logs.w("DumpHooks: 未找到 Service.downloadRom(7参)");
+            if (!hooked) Logs.w("DumpHooks: 未找到 Service.downloadRom(6参)");
         }
 
         // ---- Helper 侧：更新检查 ----
@@ -185,6 +187,7 @@ public final class DumpHooks {
                                 Logs.i("ROM Helper.checkRomUpdates 返回");
                                 return r;
                             });
+                    Logs.i("DumpHooks: 已挂 Helper.checkRomUpdates");
                     hooked = true;
                     break;
                 } catch (Throwable ignored) {
@@ -192,7 +195,6 @@ public final class DumpHooks {
             }
             if (!hooked) Logs.w("DumpHooks: 未找到 Helper.checkRomUpdates");
         }
-
         Logs.i("DumpHooks: ROM 链路埋点装载完成");
     }
 
