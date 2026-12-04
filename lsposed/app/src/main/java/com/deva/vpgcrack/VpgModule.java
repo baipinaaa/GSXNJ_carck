@@ -3,6 +3,7 @@ package com.deva.vpgcrack;
 import android.os.Build;
 
 import com.deva.vpgcrack.hooks.AdUpdateHooks;
+import com.deva.vpgcrack.hooks.DumpHooks;
 import com.deva.vpgcrack.hooks.FeatureHooks;
 import com.deva.vpgcrack.hooks.StateHooks;
 import com.deva.vpgcrack.hooks.UiHooks;
@@ -72,6 +73,9 @@ public class VpgModule extends XposedModule {
                 + " framework=" + getFrameworkName() + "/" + getFrameworkVersion());
 
         try {
+            // 0) 取证埋点最先装：后面的 Hook 自己也要写日志，得先有落盘出口。
+            //    只读不写，装失败也只是少日志，不影响下面的解锁逻辑。
+            DumpHooks.install(this, cl);
             // 1) 用户态与权益材料：所有进程都要装。
             StateHooks.install(this, cl);
             // 2) 功能开关：ConfigMgr 的静态 getter，加上并发拦截弹窗。

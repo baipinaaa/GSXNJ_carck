@@ -67,5 +67,25 @@ public final class Logs {
             } catch (Throwable ignored) {
             }
         }
+        // 第三条出口：落到宿主私有目录。logcat 会被系统环形缓冲冲掉，
+        // 用户导出的 titan.log 又是加密的，所以自己留一份明文最稳。
+        LogFile.write(levelOf(priority), msg, t);
+    }
+
+    private static String levelOf(int priority) {
+        switch (priority) {
+            case android.util.Log.VERBOSE:
+                return "V";
+            case android.util.Log.DEBUG:
+                return "D";
+            case android.util.Log.INFO:
+                return "I";
+            case android.util.Log.WARN:
+                return "W";
+            case android.util.Log.ERROR:
+                return "E";
+            default:
+                return "?";
+        }
     }
 }

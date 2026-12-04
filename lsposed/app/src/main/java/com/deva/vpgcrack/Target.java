@@ -11,6 +11,7 @@ public final class Target {
     public static final String PKG = "com.vphonegaga.titan";
 
     // ---- 类名 ----
+    public static final String C_MY_APP = "com.vphonegaga.titan.MyApp";
     public static final String C_USER = "com.vphonegaga.titan.user.User";
     public static final String C_USER_BUILDER = "com.vphonegaga.titan.user.User$Builder";
     public static final String C_USER_MGR = "com.vphonegaga.titan.user.UserMgr";
@@ -97,6 +98,15 @@ public final class Target {
     // ---- AppUpdateModule ----
     public static final String M_UPD_ASYNC = "asyncCheckUpdate";
     public static final String M_UPD_SYNC = "syncCheckUpdate";
+
+    // ---- MyApp ----
+    /** Application 生命周期里最早拿到 Context 的位置，日志落盘靠它。 */
+    public static final String M_APP_ATTACH_BASE_CONTEXT = "attachBaseContext";
+
+    // ---- ROM 下载链（全部在 classes4.dex） ----
+    public static final String C_ROM_SERVICE = "com.vphonegaga.titan.RomDownloadService";
+    public static final String C_ROM_WORKER = "com.vphonegaga.titan.RomDownloadService$DownloadRomWorker";
+    public static final String C_ROM_HELPER = "com.vphonegaga.titan.RomDownloadHelper";
 
     private Target() {
     }
