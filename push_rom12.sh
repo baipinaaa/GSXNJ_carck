@@ -12,8 +12,11 @@ set -euo pipefail
 PKG=com.vphonegaga.titan
 # ROM 是反编译产物，不入库，放在仓库外层的 work/rom12 下。
 # 以脚本自身位置为基准找上层，避免"从哪个目录执行"带来的差异；也可用 SRC=... 覆盖。
+# 注意：adb 是 Windows 程序，路径里带 ".." 它不认，所以先用 pwd -W 解成干净的
+# Windows 绝对路径（F:/...）再交给它。
 HERE=$(cd "$(dirname "$0")" && pwd)
-SRC=${SRC:-$HERE/../work/rom12/androidfs_12.0.0_64.7z}
+ROMDIR=$(cd "$HERE/../work/rom12" && pwd -W)
+SRC=${SRC:-$ROMDIR/androidfs_12.0.0_64.7z}
 DIR=/storage/emulated/0/Android/data/$PKG/files/Download
 # 文件名必须与服务端 update.xml 下发的保持一致，客户端据此拼 downloadFilePath。
 NAME=VPhoneGaGa_5.2.7_7152_androidfs_1200_64.7z
