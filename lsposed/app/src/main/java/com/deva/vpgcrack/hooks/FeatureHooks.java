@@ -105,12 +105,11 @@ public final class FeatureHooks {
         }
 
         // getVulkanEnabled(int instanceId, int gpuType) —— 双 int 参数。
-        Method vulkan = Refl.method(c, "getVulkanEnabled", int.class, int.class);
-        if (vulkan != null) {
-            hookTrue(xp, vulkan, "cfg_getVulkanEnabled");
-        } else {
-            Logs.w("FeatureHooks: 缺 getVulkanEnabled(II)");
-        }
+        // 这里**不能**恒真：它是用户在设置里的开关，setter 把选择写进 SP，
+        // getter 被恒真劫持后用户关不掉，退出再进又显示"开启"。
+        // 而 Vulkan 是否真的能用由 isVulkanSupported 决定（硬件门，已放回真实探测），
+        // 所以让 getVulkanEnabled 读真实值不会影响任何 VIP 权益。
+        Logs.i("FeatureHooks: getVulkanEnabled 保持原实现（用户开关，不劫持）");
         Logs.i("FeatureHooks: ConfigMgr 功能位已挂载");
     }
 
