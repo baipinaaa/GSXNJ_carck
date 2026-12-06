@@ -40,7 +40,8 @@ public final class FeatureHooks {
      *   mVulkanEnable = ConfigMgr.getVulkanEnabled(instanceId, mAndroidVersion) ? 1 : 0;
      *   if (!RomManager.isVulkanSupported(mAndroidVersion)) mVulkanEnable = 0;   // 二次清零
      * </pre>
-     * 第二段会把上一步的成果抹掉，所以两个闸门必须一起开。
+     * 第二段会把上一步的成果抹掉。所以这里只放软件能力门，
+     * Vulkan 这类硬件门留给真实探测——见下面 methods 数组的说明。
      */
     private static void installRomCapability(XposedInterface xp, ClassLoader cl) {
         Class<?> c = Refl.cls(cl, Target.C_ROM_MANAGER);
@@ -48,7 +49,13 @@ public final class FeatureHooks {
             Logs.w("FeatureHooks: 缺 RomManager");
             return;
         }
-        String[] methods = {"isVulkanSupported", "isMagiskSupported", "isHeartRateSensorSupported"};
+        // 只放软件能力，不放硬件能力。
+        //
+        // isVulkanSupported 曾经也在这里，恒真会让 MyNativeActivity 把 mVulkanEnable 置 1，
+        // 走 Vulkan 渲染。但宿主 GPU 未必支持 —— 实例目录下的 host_vulkan_probe 会写 0，
+        // 此时强行开 Vulkan 的后果是首帧出来之后画面冻结、时钟停走、点哪都没反应，
+        // 进程却还活着。这不是权限门，是硬件门，必须让它读真实探测结果。
+        String[] methods = {"isMagiskSupported", "isHeartRateSensorSupported"};
         int n = 0;
         for (String name : methods) {
             Method m = Refl.method(c, name, int.class);
