@@ -114,6 +114,11 @@ public final class Target {
     /** 宿主自己的友盟包装层，init() 里调 UMConfigure.init。 */
     public static final String C_UM_HELPER = "com.vphonegaga.titan.personalcenter.UMHelper";
 
+    // ---- ROM 清单本地化 ----
+    /** 宿主的 XML 工具类，parseXml(String, listener) 的 String 就是清单地址。 */
+    public static final String C_XML_UTIL = "com.common.utils.XmlUtil";
+    public static final String C_XML_LISTENER = "com.common.utils.XmlUtil$ParseEventListener";
+
     private Target() {
     }
 }

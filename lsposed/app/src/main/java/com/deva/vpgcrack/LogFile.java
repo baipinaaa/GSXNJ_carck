@@ -42,6 +42,7 @@ public final class LogFile {
 
     private static File sDir;
     private static File sFile;
+    private static Context sCtx;
     private static boolean sReady;
     private static boolean sTried;
 
@@ -52,6 +53,7 @@ public final class LogFile {
     public static void init(Context ctx) {
         if (ctx == null) return;
         synchronized (LOCK) {
+            sCtx = ctx;
             if (sReady) return;
             sTried = true;
             File dir = null;
@@ -84,6 +86,13 @@ public final class LogFile {
     public static File dir() {
         synchronized (LOCK) {
             return sDir;
+        }
+    }
+
+    /** 宿主的 Context，供需要读文件系统的 Hook 使用。 */
+    public static Context context() {
+        synchronized (LOCK) {
+            return sCtx;
         }
     }
 

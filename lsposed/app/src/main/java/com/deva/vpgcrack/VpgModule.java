@@ -5,6 +5,7 @@ import android.os.Build;
 import com.deva.vpgcrack.hooks.AdUpdateHooks;
 import com.deva.vpgcrack.hooks.DumpHooks;
 import com.deva.vpgcrack.hooks.FeatureHooks;
+import com.deva.vpgcrack.hooks.LocalManifestHooks;
 import com.deva.vpgcrack.hooks.NetworkHooks;
 import com.deva.vpgcrack.hooks.StateHooks;
 import com.deva.vpgcrack.hooks.UiHooks;
@@ -81,14 +82,17 @@ public class VpgModule extends XposedModule {
             //    放在 StateHooks 之前，因为 UserMgr 初始化时就会尝试联网，
             //    晚一步就会让首批上报先溜出去。
             NetworkHooks.install(this, cl);
-            // 2) 用户态与权益材料：所有进程都要装。
+            // 2) ROM 清单本地化：断网后宿主取不到 update.xml，改从本地文件生成。
+            //    必须在 NetworkHooks 之后装——它兜的正是断网造成的清单缺失。
+            LocalManifestHooks.install(this, cl);
+            // 3) 用户态与权益材料：所有进程都要装。
             StateHooks.install(this, cl);
-            // 3) 功能开关：ConfigMgr 的静态 getter，加上并发拦截弹窗。
+            // 4) 功能开关：ConfigMgr 的静态 getter，加上并发拦截弹窗。
             FeatureHooks.install(this, cl);
-            // 4) 广告与强制更新：只在主进程装一次即可（广告/更新都跑在主进程）。
+            // 5) 广告与强制更新：只在主进程装一次即可（广告/更新都跑在主进程）。
             if (!isInstanceProcess(proc)) {
                 AdUpdateHooks.install(this, cl);
-                // 5) UI 收尾：只影响主进程的个人中心/会员中心。
+                // 6) UI 收尾：只影响主进程的个人中心/会员中心。
                 UiHooks.install(this, cl);
             }
             Logs.i("全部 Hook 装载完成");
