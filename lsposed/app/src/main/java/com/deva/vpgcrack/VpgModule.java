@@ -39,6 +39,19 @@ public class VpgModule extends XposedModule {
     /** 只在目标包及其子进程里工作。 */
     private static final String TARGET_PKG = Target.PKG;
 
+    /**
+     * 最小模式：只装 VIP 破解（用户态与权益材料），其余各层全部不装。
+     *
+     * <p>用途是隔离变量。现在虚拟机在本机「能启动、能渲染、时钟在走，但触摸进不去」，
+     * Android 7 和 Android 12 两个实例表现一致，说明跟具体 ROM 无关。
+     * 要判定是不是我们某一层 hook 把输入或运行时搞坏，就把其余各层都关掉：
+     * 只留 StateHooks。输入若恢复正常，再逐层往回加，一次定位一层。
+     *
+     * <p>关掉的代价：断网层失效（会联网上报）、ROM 清单不本地化、配置劫持失效、弹窗不拦。
+     * VIP 与权益仍生效，所以照样能开 1200_64 实例。
+     */
+    private static final boolean MINIMAL_MODE = true;
+
     @Override
     public void onModuleLoaded(XposedModuleInterface.ModuleLoadedParam param) {
         Logs.attach(this);
@@ -87,6 +100,13 @@ public class VpgModule extends XposedModule {
                 + " framework=" + getFrameworkName() + "/" + getFrameworkVersion());
 
         try {
+            if (MINIMAL_MODE) {
+                // 隔离模式：只要 VIP 破解，其余各层一律不装。
+                // StateHooks 是权益的唯一来源，少了它连实例都开不起来。
+                StateHooks.install(this, cl);
+                Logs.i("最小模式：只装了 StateHooks（VIP 破解），其余各层已跳过");
+                return;
+            }
             // 0) 取证埋点最先装：后面的 Hook 自己也要写日志，得先有落盘出口。
             //    只读不写，装失败也只是少日志，不影响下面的解锁逻辑。
             DumpHooks.install(this, cl);
