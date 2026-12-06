@@ -105,17 +105,31 @@ public final class NetworkHooks {
         try {
             java.lang.reflect.Method m = InetAddress.class.getMethod(name, params);
             xp.hook(m)
-                    .setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE)
+                    // 这里**必须**用 PASSTHROUGH，不能用 PROTECTIVE。
+                    // PROTECTIVE 的语义是"hooker 抛的异常被吞掉，然后当作没有 hook 继续执行"，
+                    // 那样我们主动抛的 UnknownHostException 会被框架吃掉，DNS 照常解析，
+                    // 日志还照样打印"已拦截"——变成假拦截。PASSTHROUGH 才把异常送到调用方。
+                    .setExceptionMode(XposedInterface.ExceptionMode.PASSTHROUGH)
                     .setId("net_dns_" + name)
                     .intercept(chain -> {
-                        Object a0 = chain.getArg(0);
-                        String host = a0 instanceof String ? (String) a0 : null;
-                        String why = reasonToBlock(host);
+                        String host = null;
+                        String why = null;
+                        try {
+                            Object a0 = chain.getArg(0);
+                            if (a0 instanceof String) host = (String) a0;
+                            why = reasonToBlock(host);
+                        } catch (Throwable t) {
+                            // 判断逻辑本身出错：退化成"不拦"，把控制权还给宿主。
+                            // 绝不能让埋点的 bug 变成宿主的崩溃。
+                            Logs.e("NetworkHooks: 域名判断异常，放行 " + host, t);
+                            return chain.proceed();
+                        }
                         if (why != null) {
-                            // 用例：把域名当作"不存在"处理。宿主对 UnknownHostException
-                            // 的处理路径是现成的（无网提示、重试、降级），比抛 RuntimeException 安全。
+                            // 用例：把域名当作"不存在"。宿主对 UnknownHostException 的处理
+                            // 是现成的（无网提示、重试、降级），比抛 RuntimeException 安全。
                             Logs.i("NetworkHooks: 拦截 DNS " + host + " [" + why + "]");
-                            throw new UnknownHostException(host + " blocked by vpgcrack(" + why + ")");
+                            throw new UnknownHostException(
+                                    host + " blocked by vpgcrack(" + why + ")");
                         }
                         return chain.proceed();
                     });
