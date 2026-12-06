@@ -71,6 +71,18 @@ public class VpgModule extends XposedModule {
         }
 
         String proc = currentProcessName();
+        // 只给宿主自己的进程装 Hook。
+        // 关键：虚拟机的内部 Android 进程名形如 titan_1_64_443:system_server，
+        // 它们虽然 UID 和包名与宿主相同（所以 LSPosed 会注入），但跑的是 VM 自己的
+        // Android 框架。往这里装 InetAddress 的拦截会把 VM 内部系统的 DNS 解析全部
+        // 掐死，system_server 起不来 → 实例启动卡死、点什么都没反应。
+        // 读不到进程名时不能当成"非宿主"处理，否则主进程会连带失效，
+        // 整个模块静默不生效。宁可放行，让后面的 Hook 自己容错。
+        if (proc != null && !isHostProcess(proc)) {
+            Logs.i("跳过虚拟机内部进程: " + proc);
+            tryDetach();
+            return;
+        }
         Logs.i("装载目标包 pkg=" + pkg + " proc=" + proc + " api=" + getApiVersion()
                 + " framework=" + getFrameworkName() + "/" + getFrameworkVersion());
 
@@ -99,6 +111,19 @@ public class VpgModule extends XposedModule {
         } catch (Throwable t) {
             Logs.e("装载 Hook 时异常（模块已降级为不生效，不影响宿主启动）", t);
         }
+    }
+
+    /**
+     * 是否为宿主自己的进程。
+     * <p>宿主进程只有两种形态：{@code com.vphonegaga.titan}（主进程）和
+     * {@code com.vphonegaga.titan:xxx}（{@code :instance1}、{@code :push} 等子进程）。
+     * <p>而虚拟机内部的 Android 进程名是 {@code titan_1_64_443:system_server} 这种
+     * 以 {@code titan_} 开头的命名，跑的是 VM 自己的框架，不能装 Hook——
+     * 装了会把 VM 内部系统的 DNS 掐死，导致实例启动卡死。
+     */
+    private static boolean isHostProcess(String name) {
+        if (name == null) return false;
+        return name.equals(TARGET_PKG) || name.startsWith(TARGET_PKG + ":");
     }
 
     /** 进程名形如 {@code com.vphonegaga.titan:instance3}。 */
