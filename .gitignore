@@ -36,3 +36,10 @@ run_*_logs.txt
 *.apk
 __pycache__/
 *.pyc
+
+# 提取出来的 ROM 镜像（几百 MB，绝不入库）
+work/rom12/
+*.7z
+
+# 本地下载的 Release 产物
+dist/

@@ -5,6 +5,7 @@ import android.os.Build;
 import com.deva.vpgcrack.hooks.AdUpdateHooks;
 import com.deva.vpgcrack.hooks.DumpHooks;
 import com.deva.vpgcrack.hooks.FeatureHooks;
+import com.deva.vpgcrack.hooks.NetworkHooks;
 import com.deva.vpgcrack.hooks.StateHooks;
 import com.deva.vpgcrack.hooks.UiHooks;
 
@@ -76,14 +77,18 @@ public class VpgModule extends XposedModule {
             // 0) 取证埋点最先装：后面的 Hook 自己也要写日志，得先有落盘出口。
             //    只读不写，装失败也只是少日志，不影响下面的解锁逻辑。
             DumpHooks.install(this, cl);
-            // 1) 用户态与权益材料：所有进程都要装。
+            // 1) 断网层：拦官方域 + 上报域 + 第三方 SDK 采集端。
+            //    放在 StateHooks 之前，因为 UserMgr 初始化时就会尝试联网，
+            //    晚一步就会让首批上报先溜出去。
+            NetworkHooks.install(this, cl);
+            // 2) 用户态与权益材料：所有进程都要装。
             StateHooks.install(this, cl);
-            // 2) 功能开关：ConfigMgr 的静态 getter，加上并发拦截弹窗。
+            // 3) 功能开关：ConfigMgr 的静态 getter，加上并发拦截弹窗。
             FeatureHooks.install(this, cl);
-            // 3) 广告与强制更新：只在主进程装一次即可（广告/更新都跑在主进程）。
+            // 4) 广告与强制更新：只在主进程装一次即可（广告/更新都跑在主进程）。
             if (!isInstanceProcess(proc)) {
                 AdUpdateHooks.install(this, cl);
-                // 4) UI 收尾：只影响主进程的个人中心/会员中心。
+                // 5) UI 收尾：只影响主进程的个人中心/会员中心。
                 UiHooks.install(this, cl);
             }
             Logs.i("全部 Hook 装载完成");

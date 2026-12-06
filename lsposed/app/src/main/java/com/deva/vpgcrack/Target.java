@@ -108,6 +108,12 @@ public final class Target {
     public static final String C_ROM_WORKER = "com.vphonegaga.titan.RomDownloadService$DownloadRomWorker";
     public static final String C_ROM_HELPER = "com.vphonegaga.titan.RomDownloadHelper";
 
+    // ---- 断网层：第三方 SDK 初始化入口 ----
+    /** 友盟总闸，analytics/socialize/crash/umzid 全从这一个 init 起。 */
+    public static final String C_UM_CONFIG = "com.umeng.commonsdk.UMConfigure";
+    /** 宿主自己的友盟包装层，init() 里调 UMConfigure.init。 */
+    public static final String C_UM_HELPER = "com.vphonegaga.titan.personalcenter.UMHelper";
+
     private Target() {
     }
 }
