@@ -35,6 +35,18 @@ import io.github.libxposed.api.XposedInterface;
 public final class NetworkHooks {
 
     /**
+     * DNS 拦截总开关。
+     *
+     * <p>诊断用：虚拟机的 Android 12 实例启动到 zygote64 之后 system_server 起不来，
+     * 而模块里唯一可能影响它的就是这层 DNS 拦截（VM 启动可能要向 CDN 取运行期资源）。
+     * 先关掉它，把变量隔离掉——SDK 禁用在初始化处做，不依赖 DNS，
+     * 所以关掉这一层照样不会上报。
+     *
+     * <p>确认根因后再决定是恢复、还是改成只拦指定域名并放行 CDN。
+     */
+    public static final boolean DNS_BLOCK_ENABLED = false;
+
+    /**
      * 官方域名：整域阻断（含所有子域）。
      * <p>com.vphonegaga.titan 的业务全部挂在这三个域下，掐掉即"离线模式"。
      */
@@ -82,7 +94,11 @@ public final class NetworkHooks {
     }
 
     public static void install(XposedInterface xp, ClassLoader cl) {
-        installInetAddress(xp);
+        if (DNS_BLOCK_ENABLED) {
+            installInetAddress(xp);
+        } else {
+            Logs.i("NetworkHooks: DNS 拦截已关闭（诊断模式），SDK 仍不初始化");
+        }
         installSdkInit(xp, cl);
         Logs.i("NetworkHooks: 断网层装载完成");
     }
