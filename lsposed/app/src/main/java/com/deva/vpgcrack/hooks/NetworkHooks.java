@@ -102,8 +102,17 @@ public final class NetworkHooks {
     }
 
     private static void hookResolve(XposedInterface xp, String name, Class<?>... params) {
+        java.lang.reflect.Method m;
         try {
-            java.lang.reflect.Method m = InetAddress.class.getMethod(name, params);
+            m = InetAddress.class.getMethod(name, params);
+        } catch (NoSuchMethodException e) {
+            // getAllByName(String, InetAddress) 在部分 Android 版本上没有这个重载。
+            // 缺一个重载不影响拦截效果（主力是 getAllByName(String)），
+            // 但也不该每次启动都报一条 ERROR，降成 INFO 说明一声即可。
+            Logs.i("NetworkHooks: 本机没有 InetAddress." + name + "(" + params.length + "参)，跳过");
+            return;
+        }
+        try {
             xp.hook(m)
                     // 这里**必须**用 PASSTHROUGH，不能用 PROTECTIVE。
                     // PROTECTIVE 的语义是"hooker 抛的异常被吞掉，然后当作没有 hook 继续执行"，
@@ -179,6 +188,13 @@ public final class NetworkHooks {
         // 宿主自己的友盟包装层，双保险：即便有人绕过 UMConfigure 直接调这里也拦住。
         blockVoid(xp, cl, Target.C_UM_HELPER, "preInit", "sdk_um_preinit");
         blockVoid(xp, cl, Target.C_UM_HELPER, "init", "sdk_um_init");
+
+        // 广告模块的启动。它会经 VPhoneInstance.requestAdsData 去拉
+        // web.gsxnj.cn/vphone-config/ads.xml，而这个域已经被断网层拦掉，
+        // 调用方（VPhoneInstance.start）又没有 try/catch，拿不到配置就会拖住
+        // 实例启动——表现就是进了虚拟机点什么都没反应。
+        // 广告本来就要禁，直接把入口掐掉，连请求都不会发出。
+        blockVoid(xp, cl, Target.C_ADS_MODULE, "startWork", "sdk_ads_start");
     }
 
     /** 把某个 void 方法整体跳过（不执行原方法，直接返回）。 */

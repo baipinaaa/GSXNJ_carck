@@ -113,6 +113,8 @@ public final class Target {
     public static final String C_UM_CONFIG = "com.umeng.commonsdk.UMConfigure";
     /** 宿主自己的友盟包装层，init() 里调 UMConfigure.init。 */
     public static final String C_UM_HELPER = "com.vphonegaga.titan.personalcenter.UMHelper";
+    /** 广告模块，startWork() 会去拉 vphone-config/ads.xml，拿不到会拖住实例启动。 */
+    public static final String C_ADS_MODULE = "com.vphonegaga.titan.module.ads.AdsModule";
 
     // ---- ROM 清单本地化 ----
     /** 宿主的 XML 工具类，parseXml(String, listener) 的 String 就是清单地址。 */

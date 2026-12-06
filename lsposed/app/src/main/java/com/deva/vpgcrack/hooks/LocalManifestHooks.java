@@ -53,6 +53,10 @@ public final class LocalManifestHooks {
     /** 算过的文件记下来，避免每次取清单都重算几百 MB 的摘要。 */
     private static final Map<String, Digest> CACHE = new HashMap<>();
 
+    /** 空配置：广告/实验配置拿不到时用它顶上，让解析器正常走完但零条目。 */
+    private static final String EMPTY_CONFIG =
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root>\n</root>\n";
+
     private LocalManifestHooks() {
     }
 
@@ -85,21 +89,35 @@ public final class LocalManifestHooks {
                         Object a0 = chain.getArg(0);
                         Object a1 = chain.getArg(1);
                         String url = a0 instanceof String ? (String) a0 : null;
+                        String xml = null;
+                        String why = null;
                         if (url != null && url.contains("update.xml")) {
+                            why = "清单";
                             try {
-                                String xml = buildManifest();
-                                if (xml != null) {
-                                    Logs.i("LocalManifestHooks: 用本地清单替代 " + url);
-                                    streamMethod.invoke(null,
-                                            new ByteArrayInputStream(xml.getBytes("UTF-8")), a1);
-                                    return null;
-                                }
-                                Logs.i("LocalManifestHooks: 本地没有可用 ROM，放行原请求");
+                                xml = buildManifest();
                             } catch (Throwable t) {
-                                // 本地清单这条路出问题时退回原逻辑。原请求会被断网层拦住，
-                                // 但那是宿主本来就要处理的"没网"，比抛异常安全。
-                                Logs.e("LocalManifestHooks: 生成本地清单失败，放行原请求", t);
+                                Logs.e("LocalManifestHooks: 生成本地清单失败", t);
                             }
+                        } else if (url != null && url.contains("vphone-config/")) {
+                            // 广告/实验配置：断网后拿不到，给个空壳。
+                            // AdsModule.startWork 已在 NetworkHooks 里掐掉，
+                            // 这里兜的是 StartActivity 等其它调用点。
+                            why = "配置";
+                            xml = EMPTY_CONFIG;
+                        }
+                        if (xml != null) {
+                            try {
+                                Logs.i("LocalManifestHooks: 用本地" + why + "替代 " + url);
+                                streamMethod.invoke(null,
+                                        new ByteArrayInputStream(xml.getBytes("UTF-8")), a1);
+                                return null;
+                            } catch (Throwable t) {
+                                // 本地这条路过不去时退回原逻辑。原请求会被断网层拦住，
+                                // 但那是宿主本来就要处理的"没网"，比抛异常安全。
+                                Logs.e("LocalManifestHooks: 注入本地" + why + "失败，放行原请求", t);
+                            }
+                        } else if (url != null && url.contains("update.xml")) {
+                            Logs.i("LocalManifestHooks: 本地没有可用 ROM，放行原请求");
                         }
                         return chain.proceed();
                     });
