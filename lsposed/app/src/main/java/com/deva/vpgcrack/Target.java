@@ -33,6 +33,13 @@ public final class Target {
     public static final String F_UM_USER = "user";
     public static final String F_UM_VIP_MATERIAL = "vipMaterial";
     public static final String M_UM_GET_INSTANCE = "getInstance";
+    public static final String M_UM_GET_USER = "getUser";
+    public static final String M_UM_IS_LOGIN = "isLogin";
+    public static final String M_UM_LOGOUT = "logout";
+    public static final String M_UM_PROCESS_MATERIAL = "processMaterial";
+    public static final String M_UM_LOGIN_ONLINE = "loginOnline";
+    public static final String M_UM_UPDATE_USER_ONLINE = "updateUserOnline";
+    public static final String M_UM_GET_VIP_EXPIRED_TIME = "getVipExpiredTime";
     public static final String M_UM_GET_VIP_MATERIAL = "getVipMaterial";
     public static final String M_UM_IS_TEST_VIP_LOGIN = "isTestVipLogin";
     public static final String M_UM_IS_UPDATE_USER_NEEDED = "isUpdateUserNeeded";
@@ -44,6 +51,8 @@ public final class Target {
     public static final String M_UI_INITIALIZE = "initialize";
     public static final String M_UI_IS_LOGIN = "isLogin";
     public static final String M_UI_ON_USER_LOGIN = "onUserLogin";
+    /** 主进程 UserStatusEvent(101) 经 Binder 传进来时调用，会把 loginState 与 7 份材料清掉。 */
+    public static final String M_UI_ON_USER_LOGOUT = "onUserLogout";
 
     /** UserInfo 里 7 个 Material 字段（id 1..7），顺序即 MaterialBean 的 id。 */
     public static final String[] UI_MATERIAL_FIELDS = {
@@ -79,10 +88,18 @@ public final class Target {
 
     // ---- HomePageSingleInstanceHolder ----
     public static final String C_HOLDER_SINGLE = "com.vphonegaga.titan.homepage.HomePageSingleInstanceHolder";
+    public static final String C_HOLDER_MULTI = "com.vphonegaga.titan.homepage.HomePageMultiInstanceHolder";
     public static final String M_HOLDER_POP_VIP = "popVipRequiredDialog";
+    public static final String M_HOLDER_POP_LOGIN_REQUIRED = "popLoginRequiredDialog";
 
     // ---- RomManager ----
     public static final String C_ROM_MANAGER = "com.vphonegaga.titan.module.RomManager";
+
+    // ---- RomVersionReqManager ----
+    // doStartInstance 的第一道闸：isStartAllowed(romVersion) 为 false 就只弹
+    // "ROM 版本过低"Toast(2131887847) 并拒绝启动。断网后清单拿不到，本地旧值会误拦。
+    public static final String C_ROM_VERSION_REQ_MANAGER = "com.vphonegaga.titan.module.RomVersionReqManager";
+    public static final String M_ROM_IS_START_ALLOWED = "isStartAllowed";
 
     // ---- MyNativeActivity ----
     public static final String M_MNA_POP_VIP_DIALOG = "popRequireVIPDialog";

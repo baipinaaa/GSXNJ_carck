@@ -34,7 +34,8 @@ lsposed/
         │   ├── UserAssembler.java      ← 主进程 UserMgr / User 装配
         │   ├── UserInfoAssembler.java  ← 实例进程 UserInfo 装配
         │   └── hooks/
-        │       ├── StateHooks.java     ← 用户态 + 材料 + 判权闸门
+        │       ├── StateHooks.java      ← 用户态 + 材料 + 判权闸门
+        │       ├── UserStateHooks.java  ← 生命周期：logout/processMaterial/登录闸门
         │       ├── FeatureHooks.java   ← ConfigMgr 开关 + 并发 + RomManager 能力门
         │       ├── AdUpdateHooks.java  ← 启动广告 + 强制更新
         │       └── UiHooks.java        ← 个人中心/会员中心的空数据兜底
@@ -77,10 +78,23 @@ adb install -r app-release.apk
 **无判空**直接 `vipMaterial.getExpired_time()`，两段都不在 try 里。
 所以"只把 isVip 改成 true"会立刻 NPE —— 本模块在装配 VIP 的同时**一并造出 vipMaterial**，从根上消掉它。
 
+但 `processMaterial` 还有一个更隐蔽的问题：解析成功时它会
+`ConfigMgr.setGlobal(getPreferencesKey(uid, material), enable)` **把 enable 持久化进 SP**，
+并把一份完整 `Material[]` 下发 native。断网/无料时它会走兜底分支把 `isVip` 写 0。
+两条路都会覆盖注入状态，且写盘的那条**重启后仍生效** —— 这是"第一次能用、重启就回去"的根因。
+`UserStateHooks` 因此**整体跳过 `processMaterial`**（`vipMaterial` 已由我们自己造好，跳过不亏）。
+同理 `logout()` 后重新锻造、`loginOnline/updateUserOnline` 返回后重新锻造。
+
 | 闸门 | 位置 | 本模块的处理 |
 |---|---|---|
 | VIP 位 | `User.isVip()` / `User.isVip` 字段 | 字段直写 true + getter 恒真 + `setVip` 拦截 |
 | 登录态（主进程） | `UserMgr.loginState` bit0/bit1 | 直接写 `3`，`getInstance()` 每次返回都复检 |
+| 登录态（方法级） | `UserMgr.isLogin()` / `getUser()` | `isLogin()` 恒真；`getUser()` 为 null 时补一个 VIP User |
+| 注销 | `UserMgr.logout()` | 正常执行后重新锻造，并把 `VPGG_USER_ISLOGIN` 复位为 true |
+| 服务端材料回包 | `UserMgr.processMaterial(String)` | **整体不执行** —— 防 RSA 异常、防覆盖、防 `enable` 写盘 |
+| 在线登录/刷新 | `UserMgr.loginOnline` / `updateUserOnline` | 执行后重新锻造（服务端 bean 会把 `isVip` 写回 false） |
+| 到期日 | `UserMgr.getVipExpiredTime()` | 恒返 `4102416000`（2100-01-01） |
+| 登录态（实例进程注销） | `UserInfo.onUserLogout()` | 执行后重建 7 份材料 |
 | 登录态（实例进程） | `UserInfo.loginState` | `initialize()` 进入前 pre-seed 为 1，跳过"未登录就关功能"分支 |
 | `vipMaterial` 空指针 | `UserMgr.vipMaterial` | 用 App 自己的 `Material$Builder` 造一份永久会员材料注入 |
 | 功能位材料 | `UserInfo` 的 7 个 `Material` 字段 | 只改 status/errorCode/expired，**不动 enable**（见下） |
@@ -91,7 +105,9 @@ adb install -r app-release.apk
 | 并发上限 | `VPhoneManager.startInstance` 内 `if-nez v11`（v11 = isVip） | 靠 `isVip()` 恒真让该分支恒不成立，不改 `static final` 常量（已被 inline，改了没人读） |
 | 并发提示弹窗 | `HomePageSingleInstanceHolder.popVipRequiredDialog(String)` | 整个方法不执行 |
 | 功能开关 | `ConfigMgr.getVulkanEnabled(II)` / `getMagiskEnabled` / `getAndroid10Enabled` / `getTabletModeEnabled` / `getRootEnabled` | getter 恒真；setter 保留原实现，用户的手动开关仍然有效 |
-| 硬件能力门 | `RomManager.isVulkanSupported/isMagiskSupported/isHeartRateSensorSupported` | 恒真。**必须做**：`mVulkanEnable` 是两段式赋值，第二段 `if(!isVulkanSupported) mVulkanEnable=0` 会把第一步成果抹掉 |
+| 硬件能力门 | `RomManager.isMagiskSupported/isHeartRateSensorSupported` | 恒真。`isVulkanSupported` **不劫持**：它是真硬件门，宿主 GPU 不支持时强开会导致首帧后画面冻结、触摸无响应 |
+| ROM 版本门 | `RomVersionReqManager.isStartAllowed(int)` | 恒真（断网后 `update.xml` 拿不到，本地旧值会误拦并弹 Toast `2131887847`） |
+| 登录提示框 | `HomePageSingle/MultiInstanceHolder.popLoginRequiredDialog()` | 整个方法不执行 |
 | 启动广告 | `ADHelper.loadStartAd/loadSplashAd/loadLauncherAD` | 不联网，直接回调 `onADLoadResult(false)` |
 | 强制更新 | `AppUpdateModule.asyncCheckUpdate/syncCheckUpdate` | 直接返回 false（语义即"无更新"） |
 
@@ -128,6 +144,17 @@ adb install -r app-release.apk
 但它的波及面是 21 处分支（进度监控、引擎关闭兜底、多开检查），比 `isVip` 的 27 处更分散，
 且其中若干分支会改变 native 侧行为。本模块走"直接改字段"路线，不碰这个后门。
 
+## 最小模式（`MINIMAL_MODE`）
+
+`VpgModule.MINIMAL_MODE = true` 时只装 `StateHooks` + `UserStateHooks`，其余六层全部跳过。
+这是为了隔离"实例能启动、能渲染，但触摸进不去"用的变量控制手段，**不是最终形态**：
+
+- 保留：VIP 位、7 份材料、`processMaterial` 拦截、启动闸门 —— 权益与多开照常生效。
+- 关闭：断网层（会联网上报）、ROM 清单本地化（离线时可能取不到清单）、
+  `ConfigMgr` 功能位、广告/更新、UI 兜底。
+
+定位完成后改回 `false` 即为完整体。日志里会出现 `最小模式：StateHooks + UserStateHooks（VIP 破解），其余各层已跳过`。
+
 ## 进程模型注意事项
 
 `MyNativeActivity1..N` 各自运行在 `:instanceN`，`UserInfo` 是**每进程一个独立单例**，
@@ -155,6 +182,10 @@ VpgCrack: StateHooks: UserMgr 已挂载
 VpgCrack: StateHooks: User 已挂载
 VpgCrack: StateHooks: UserInfo 已挂载
 VpgCrack: StateHooks: MyNativeActivity 已挂载
+VpgCrack: UserStateHooks: UserMgr 生命周期已接管
+VpgCrack: UserStateHooks: 已挂 usermgr_processMaterial
+VpgCrack: UserStateHooks: ROM 版本门已放开
+VpgCrack: UserStateHooks: 启动闸门已处理
 VpgCrack: FeatureHooks: ConfigMgr 功能位已挂载
 VpgCrack: FeatureHooks: RomManager 能力门已放开 3 个
 VpgCrack: FeatureHooks: 并发拦截弹窗已废

@@ -13,16 +13,18 @@ on:
   workflow_dispatch:
     inputs:
       build_type:
-        description: '构建类型'
+        description: '构建类型（auto = 有签名 Secrets 就 release，否则 debug）'
         required: true
-        default: 'release'
+        default: 'auto'
         type: choice
         options:
+          - auto
           - release
           - debug
 
+# 全部权限都用仓库自带的 GITHUB_TOKEN，无需 PAT。
 permissions:
-  contents: write        # 发布 Release 需要写权限
+  contents: write        # 发布 Release
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -36,10 +38,11 @@ jobs:
   build:
     name: Assemble APK
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     outputs:
       apk_path: ${{ steps.pack.outputs.apk_path }}
       tag: ${{ steps.pack.outputs.tag }}
+      mode: ${{ steps.sign.outputs.mode }}
 
     steps:
       - name: Checkout
@@ -88,19 +91,38 @@ jobs:
         working-directory: lsposed
         run: chmod +x gradlew
 
-      - name: Verify signing secrets are present
-        if: ${{ github.event.inputs.build_type != 'debug' }}
+      # 决定本次用 release 还是 debug 签名。
+      # 关键：Secrets 缺失时不再直接失败 —— 而是降级成 debug 构建，
+      # 这样"只想验证代码能不能编过"的场景不会被签名配置卡住。
+      # LSPosed 不校验模块签名，debug 包一样能装、能用。
+      - name: Detect signing secrets
+        id: sign
         env:
-          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          REQ: ${{ github.event.inputs.build_type || 'auto' }}
+          KS: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SP: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          KA: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KP: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_B64" ]; then
-            echo "::error::缺少 Secret SIGNING_KEYSTORE_BASE64，无法进行 release 签名"
+          set -e
+          have=0
+          if [ -n "$KS" ] && [ -n "$SP" ] && [ -n "$KA" ] && [ -n "$KP" ]; then have=1; fi
+
+          case "$REQ" in
+            debug)   MODE=debug ;;
+            release) MODE=release ;;
+            *)       MODE=$([ "$have" = "1" ] && echo release || echo debug) ;;
+          esac
+
+          if [ "$MODE" = "release" ] && [ "$have" != "1" ]; then
+            echo "::error::请求了 release 构建，但缺少 SIGNING_* Secrets（需要 4 个）"
             exit 1
           fi
-          echo "签名 Secrets 已就绪（长度为 ${#KEYSTORE_B64} 字符）"
 
-      - name: Build release APK
-        if: ${{ github.event.inputs.build_type != 'debug' }}
+          [ "$MODE" = "release" ] && echo "签名：release（Secrets 齐全）" || echo "签名：debug（无 Secrets，降级构建）"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
+      - name: Build APK
         working-directory: lsposed
         env:
           SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
@@ -108,25 +130,24 @@ jobs:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
-          ./gradlew :app:assembleRelease --no-daemon --stacktrace
-
-      - name: Build debug APK
-        if: ${{ github.event.inputs.build_type == 'debug' }}
-        working-directory: lsposed
-        run: |
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          set -e
+          MODE="${{ steps.sign.outputs.mode }}"
+          if [ "$MODE" = "release" ]; then
+            ./gradlew :app:assembleRelease --no-daemon --stacktrace
+          else
+            ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          fi
 
       - name: Pack APK
         id: pack
         working-directory: lsposed
         run: |
           set -e
-          TYPE="${{ github.event.inputs.build_type || 'release' }}"
-          SRC=$(find app/build/outputs/apk/$TYPE -name '*.apk' | head -n1)
-          [ -n "$SRC" ] || { echo "::error::没找到 $TYPE APK"; exit 1; }
+          MODE="${{ steps.sign.outputs.mode }}"
+          SRC=$(find "app/build/outputs/apk/$MODE" -name '*.apk' -type f | head -n1)
+          [ -n "$SRC" ] || { echo "::error::没找到 $MODE APK"; ls -R app/build/outputs || true; exit 1; }
 
-          # 文件名带 commit 短哈希，方便回滚时定位到具体构建
-          TAG="${MODULE_NAME}-v${MODULE_VERSION}-${TYPE}-${GITHUB_RUN_NUMBER}"
+          TAG="${MODULE_NAME}-v${MODULE_VERSION}-${MODE}-${GITHUB_RUN_NUMBER}"
           DEST="app/build/outputs/${TAG}.apk"
           cp "$SRC" "$DEST"
 
@@ -136,12 +157,11 @@ jobs:
           ls -lh "$DEST"
 
       - name: Verify APK signature
-        if: ${{ github.event.inputs.build_type != 'debug' }}
         run: |
           set -e
           APK="${{ steps.pack.outputs.apk_path }}"
           echo "产物: $APK"
-          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n1)
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n1)
           echo "apksigner: $APKSIGNER"
           "$APKSIGNER" verify --print-certs --verbose "$APK" | tee /tmp/verify.txt
           echo "--- 证书摘要 ---"
@@ -155,6 +175,7 @@ jobs:
       # 直接发布 GitHub Release，不走 artifact。
       # 用 softprops/action-gh-release：它会 upsert（tag 存在则覆盖资产），
       # 所以重复推送同一个版本号不会因为"资源已存在"而失败。
+      # 认证用 GITHUB_TOKEN，不需要任何 PAT。
       # ------------------------------------------------------------------
       - name: Publish Release
         if: ${{ github.event_name != 'pull_request' }}
@@ -168,8 +189,8 @@ jobs:
             **构建信息**
             - 构建号：${{ github.run_number }}
             - 提交：${{ github.sha }}
-            - 类型：${{ github.event.inputs.build_type || 'release' }}
-            - 签名：v2 + v3（SHA-256 `882d36a0109e84db5124f24385f5a066ed1937ec2c505c4b48ffcfea8f53fd04`）
+            - 类型：${{ steps.sign.outputs.mode }}
+            - 签名：见本次 job 的 "Verify APK signature" 步骤输出
 
             **安装**
             ```
@@ -180,7 +201,8 @@ jobs:
             **判权要点**
             - `Material.enable` 是用户本地开关而非权限位，只改 `status`/`errorCode`/`expired_time`
             - 必须注入 `vipMaterial`，否则 `loginOnline`/`updateUserOnline` 的 isVip 分支 NPE
-            - 必须一并放开 `RomManager.isVulkanSupported` 等能力门，否则 `mVulkanEnable` 被二次清零
+            - `processMaterial` 必须整体跳过：它会 RSA 解密空 `KMATERIA` 抛异常、覆盖本地权益、并把 `enable` 写进 SP
+            - `isVulkanSupported` 不劫持：Vulkan 是硬件门，宿主 GPU 不支持时强开会导致画面冻结
           files: ${{ steps.pack.outputs.apk_path }}
           fail_on_unmatched_files: true
           draft: false

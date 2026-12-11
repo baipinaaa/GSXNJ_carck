@@ -23,7 +23,9 @@ import io.github.libxposed.api.XposedInterface;
  *       仍可能残留，所以把 {@code getRunningInstanceCount} 之外的计数器不动，
  *       只保证 {@code isVip} 分支永远走 VIP 侧。</li>
  *   <li>购买页 / 会员中心如果 {@code isVip} 为 true 会隐藏"立即开通"按钮，
- *       但 {@code MaterialBean.list} 为空时列表区域是空白的。补一份占位列表。</li>
+ *       但 {@code MaterialBean.list} 为空时列表区域是空白的。这一项**暂未实现**：
+ *       补占位列表需要先造 {@code MaterialBean$ListBean} 并保证 Gson 字段完整，
+ *       风险大于收益（个人中心主要读 {@code getVipMaterial()}，已由本类兜住）。</li>
  * </ol>
  *
  * <p>本类的原则：**只补"数据为空导致的白屏/空白"，不改判定分支**——

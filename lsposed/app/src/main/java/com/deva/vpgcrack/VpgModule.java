@@ -9,6 +9,7 @@ import com.deva.vpgcrack.hooks.LocalManifestHooks;
 import com.deva.vpgcrack.hooks.NetworkHooks;
 import com.deva.vpgcrack.hooks.StateHooks;
 import com.deva.vpgcrack.hooks.UiHooks;
+import com.deva.vpgcrack.hooks.UserStateHooks;
 
 import io.github.libxposed.api.XposedInterface;
 import io.github.libxposed.api.XposedModule;
@@ -104,7 +105,10 @@ public class VpgModule extends XposedModule {
                 // 隔离模式：只要 VIP 破解，其余各层一律不装。
                 // StateHooks 是权益的唯一来源，少了它连实例都开不起来。
                 StateHooks.install(this, cl);
-                Logs.i("最小模式：只装了 StateHooks（VIP 破解），其余各层已跳过");
+                // UserStateHooks 管住 logout/processMaterial 这类"会把状态改回去"的路径，
+                // 属于同一层，最小模式也必须装，否则重启一次权益就又没了。
+                UserStateHooks.install(this, cl);
+                Logs.i("最小模式：StateHooks + UserStateHooks（VIP 破解），其余各层已跳过");
                 return;
             }
             // 0) 取证埋点最先装：后面的 Hook 自己也要写日志，得先有落盘出口。
@@ -119,6 +123,9 @@ public class VpgModule extends XposedModule {
             LocalManifestHooks.install(this, cl);
             // 3) 用户态与权益材料：所有进程都要装。
             StateHooks.install(this, cl);
+            // 3.1) 生命周期闸：logout / processMaterial / loginOnline 会把状态改回去，
+            //      必须紧跟 StateHooks，否则首次注入有效、刷新一次就失效。
+            UserStateHooks.install(this, cl);
             // 4) 功能开关：ConfigMgr 的静态 getter，加上并发拦截弹窗。
             FeatureHooks.install(this, cl);
             // 5) 广告与强制更新：只在主进程装一次即可（广告/更新都跑在主进程）。
