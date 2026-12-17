@@ -8,6 +8,7 @@ import com.deva.vpgcrack.hooks.FeatureHooks;
 import com.deva.vpgcrack.hooks.LocalManifestHooks;
 import com.deva.vpgcrack.hooks.NetworkHooks;
 import com.deva.vpgcrack.hooks.StateHooks;
+import com.deva.vpgcrack.hooks.TouchDiagHooks;
 import com.deva.vpgcrack.hooks.UiHooks;
 import com.deva.vpgcrack.hooks.UserStateHooks;
 
@@ -108,7 +109,9 @@ public class VpgModule extends XposedModule {
                 // UserStateHooks 管住 logout/processMaterial 这类"会把状态改回去"的路径，
                 // 属于同一层，最小模式也必须装，否则重启一次权益就又没了。
                 UserStateHooks.install(this, cl);
-                Logs.i("最小模式：StateHooks + UserStateHooks（VIP 破解），其余各层已跳过");
+                // 排障埋点：只读记录触摸链路各环节（不改变行为），定位输入断点。
+                TouchDiagHooks.install(this, cl);
+                Logs.i("最小模式：StateHooks + UserStateHooks（VIP 破解）+ TouchDiagHooks（排障），其余各层已跳过");
                 return;
             }
             // 0) 取证埋点最先装：后面的 Hook 自己也要写日志，得先有落盘出口。
