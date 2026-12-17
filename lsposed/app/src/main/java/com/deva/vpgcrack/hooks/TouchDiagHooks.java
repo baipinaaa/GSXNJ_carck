@@ -149,7 +149,7 @@ public final class TouchDiagHooks {
                             if (allow()) {
                                 Logs.i("TouchDiag: IQ.sendInputEvent flag=" + chain.getArg(2)
                                         + " ev=" + describe(chain.getArg(0))
-                                        + " q=" + queuePtr(chain.getThis()));
+                                        + " q=" + queuePtr(chain.getThisObject()));
                             }
                             return chain.proceed();
                         });
@@ -172,7 +172,7 @@ public final class TouchDiagHooks {
                             if (allow()) {
                                 Logs.i("TouchDiag: IQ.finishInputEvent time=" + chain.getArg(0)
                                         + " handled=" + chain.getArg(1)
-                                        + " q=" + queuePtr(chain.getThis()));
+                                        + " q=" + queuePtr(chain.getThisObject()));
                             }
                             return chain.proceed();
                         });
